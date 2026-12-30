@@ -1,0 +1,611 @@
+/* ============================================================
+   Midnight Circuit — Dark Geek Tech Theme Override for Butterfly
+   Palette derived from /img/bg/blog-home-tech.png:
+   - Base Midnight: #060b16 / #0b1324
+   - Surface Glass: rgba(13, 22, 38, 0.78)
+   - Primary Accent: #38bdf8 (Electric Sky Cyan)
+   - Secondary Accent: #f59e0b (Circuit Amber)
+   - Text Primary: #f1f5f9 / Body: #cbd5e1 / Muted: #94a3b8
+   ============================================================ */
+
+:root {
+  --geek-accent: #38bdf8;
+  --geek-accent-strong: #0ea5e9;
+  --geek-amber: #f59e0b;
+  --geek-radius: 14px;
+  --geek-radius-sm: 8px;
+  --geek-border-light: rgba(15, 23, 42, 0.08);
+  --geek-border-dark: rgba(148, 163, 184, 0.14);
+  --geek-border-hover: rgba(56, 189, 248, 0.42);
+  --geek-glass-light: rgba(255, 255, 255, 0.88);
+  --geek-glass-dark: rgba(13, 22, 38, 0.78);
+  --geek-glass-dark-strong: rgba(10, 17, 30, 0.9);
+  --geek-shadow-dark: 0 12px 32px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --geek-shadow-dark-hover: 0 16px 40px rgba(2, 6, 23, 0.62), 0 0 0 1px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --geek-shadow-light: 0 10px 28px rgba(15, 23, 42, 0.08);
+  --geek-shadow-light-hover: 0 14px 36px rgba(15, 23, 42, 0.13);
+}
+
+/* ---------- Dark Theme Core Variables ---------- */
+[data-theme='dark'] {
+  --global-bg: #060b16;
+  --font-color: #cbd5e1;
+  --text-highlight-color: #f1f5f9;
+  --light-grey: #cbd5e1;
+  --dark-grey: rgba(148, 163, 184, 0.28);
+  --white: #f8fafc;
+  --card-bg: var(--geek-glass-dark);
+  --sidebar-bg: rgba(9, 15, 28, 0.95);
+  --search-bg: rgba(11, 19, 36, 0.96);
+  --btn-bg: rgba(14, 165, 233, 0.18);
+  --btn-hover-color: rgba(56, 189, 248, 0.34);
+  --btn-color: #e0f2fe;
+  --blockquote-color: #cbd5e1;
+  --blockquote-bg: rgba(56, 189, 248, 0.08);
+  --toc-link-color: #94a3b8;
+  --hr-border: rgba(56, 189, 248, 0.25);
+  --hr-before-color: #38bdf8;
+  --scrollbar-color: rgba(56, 189, 248, 0.55);
+  --card-box-shadow: var(--geek-shadow-dark);
+  --card-hover-box-shadow: var(--geek-shadow-dark-hover);
+  --mark-bg: rgba(4, 9, 20, 0.42);
+  --hl-bg: #0b1220;
+  --hltools-bg: #111b2e;
+  --hltools-color: #94a3b8;
+  --hlnumber-bg: #0b1220;
+  --hlnumber-color: rgba(148, 163, 184, 0.45);
+}
+
+/* ---------- Light Theme Compatibility ---------- */
+[data-theme='light'] {
+  --global-bg: #eef2f7;
+  --font-color: #1e293b;
+  --text-highlight-color: #0f172a;
+  --card-bg: var(--geek-glass-light);
+  --card-box-shadow: var(--geek-shadow-light);
+  --card-hover-box-shadow: var(--geek-shadow-light-hover);
+  --blockquote-color: #334155;
+  --blockquote-bg: rgba(14, 165, 233, 0.08);
+  --toc-link-color: #475569;
+}
+
+/* ---------- Full-page Background Overlay ---------- */
+#web_bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+[data-theme='dark'] #web_bg::before {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 11, 22, 0.52) 0%,
+    rgba(6, 11, 22, 0.84) 48%,
+    rgba(5, 9, 18, 0.94) 100%
+  );
+}
+
+[data-theme='light'] #web_bg::before {
+  background: linear-gradient(
+    180deg,
+    rgba(241, 245, 249, 0.72) 0%,
+    rgba(241, 245, 249, 0.92) 55%,
+    rgba(226, 232, 240, 0.96) 100%
+  );
+}
+
+/* Keep images crisp instead of overly dimmed in dark mode */
+[data-theme='dark'] img {
+  filter: brightness(0.93);
+  transition: filter 0.25s ease, transform 0.5s ease;
+}
+
+[data-theme='dark'] img:hover {
+  filter: brightness(1);
+}
+
+/* ---------- Header & Hero Section ---------- */
+#page-header {
+  background-color: #060b16;
+}
+
+#page-header.full_page {
+  background-attachment: scroll;
+}
+
+#page-header.full_page::after,
+#page-header.not-home-page::after,
+#page-header.post-bg::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+[data-theme='dark'] #page-header.full_page::after,
+[data-theme='dark'] #page-header.not-home-page::after,
+[data-theme='dark'] #page-header.post-bg::after {
+  background: linear-gradient(180deg, rgba(6, 11, 22, 0) 0%, rgba(6, 11, 22, 0.82) 100%);
+}
+
+[data-theme='light'] #page-header.full_page::after,
+[data-theme='light'] #page-header.not-home-page::after,
+[data-theme='light'] #page-header.post-bg::after {
+  background: linear-gradient(180deg, rgba(241, 245, 249, 0) 0%, rgba(241, 245, 249, 0.72) 100%);
+}
+
+#page-header #site-info,
+#page-header #page-site-info,
+#page-header #post-info,
+#page-header #scroll-down {
+  z-index: 2;
+}
+
+#page-header #site-title {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-shadow: 0 4px 24px rgba(2, 6, 23, 0.75), 0 0 28px rgba(56, 189, 248, 0.22);
+}
+
+#page-header #site-subtitle {
+  margin-top: 10px;
+  font-family: "JetBrains Mono", "Fira Code", Consolas, "PingFang SC", monospace;
+  font-size: 1.08em;
+  letter-spacing: 0.04em;
+  color: #bae6fd;
+  text-shadow: 0 2px 14px rgba(2, 6, 23, 0.8);
+}
+
+#page-header #scroll-down .scroll-down-effects {
+  color: rgba(186, 230, 253, 0.8);
+  font-size: 24px;
+  transition: color 0.2s ease;
+}
+
+#page-header #scroll-down:hover .scroll-down-effects {
+  color: var(--geek-accent);
+}
+
+/* ---------- Navigation Bar ---------- */
+#nav {
+  padding: 0 36px;
+}
+
+#nav .site-name {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+#nav .menus_item > a {
+  border-radius: 8px;
+  padding: 6px 10px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+#nav .menus_item > a:hover {
+  background: rgba(56, 189, 248, 0.12);
+}
+
+#nav a::after {
+  display: none;
+}
+
+[data-theme='dark'] #page-header.nav-fixed > #nav,
+[data-theme='dark'] #page-header.not-top-img > #nav {
+  background: rgba(8, 15, 29, 0.82);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid var(--geek-border-dark);
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.36);
+}
+
+[data-theme='light'] #page-header.nav-fixed > #nav,
+[data-theme='light'] #page-header.not-top-img > #nav {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid var(--geek-border-light);
+}
+
+/* ---------- Main Layout & Glass Cards ---------- */
+.layout {
+  max-width: 1240px;
+  padding: 36px 18px;
+}
+
+#recent-posts > .recent-post-item,
+#aside-content .card-widget,
+.layout > div:first-child:not(.recent-posts) {
+  border-radius: var(--geek-radius);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+[data-theme='dark'] #recent-posts > .recent-post-item,
+[data-theme='dark'] #aside-content .card-widget,
+[data-theme='dark'] .layout > div:first-child:not(.recent-posts) {
+  border: 1px solid var(--geek-border-dark);
+}
+
+[data-theme='dark'] #recent-posts > .recent-post-item:hover,
+[data-theme='dark'] #aside-content .card-widget:hover {
+  border-color: var(--geek-border-hover);
+}
+
+[data-theme='light'] #recent-posts > .recent-post-item,
+[data-theme='light'] #aside-content .card-widget,
+[data-theme='light'] .layout > div:first-child:not(.recent-posts) {
+  border: 1px solid var(--geek-border-light);
+}
+
+/* ---------- Homepage Post Cards ---------- */
+#recent-posts > .recent-post-item {
+  height: 17.5em;
+}
+
+#recent-posts > .recent-post-item:not(:first-child) {
+  margin-top: 22px;
+}
+
+#recent-posts > .recent-post-item .post_cover {
+  position: relative;
+}
+
+[data-theme='dark'] #recent-posts > .recent-post-item .post_cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(6, 11, 22, 0.14), rgba(6, 11, 22, 0.32));
+  pointer-events: none;
+}
+
+#recent-posts > .recent-post-item > .recent-post-info {
+  padding: 24px 36px;
+}
+
+#recent-posts > .recent-post-item > .recent-post-info > .article-title {
+  font-weight: 700;
+  font-size: 1.48em;
+  letter-spacing: 0.01em;
+}
+
+#recent-posts > .recent-post-item > .recent-post-info > .article-meta-wrap {
+  margin: 10px 0 12px;
+  font-size: 0.86em;
+  color: #94a3b8;
+}
+
+#recent-posts > .recent-post-item > .recent-post-info > .content {
+  line-height: 1.75;
+  opacity: 0.88;
+}
+
+/* ---------- Sidebar Cards ---------- */
+#aside-content .card-widget {
+  padding: 22px 24px;
+}
+
+#aside-content .item-headline {
+  font-size: 1.08em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding-bottom: 10px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+#aside-content .item-headline i {
+  color: var(--geek-accent);
+}
+
+#aside-content .card-info .avatar-img {
+  border: 2px solid rgba(56, 189, 248, 0.45);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.18);
+}
+
+#aside-content .card-info .author-info__name {
+  margin-top: 8px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+#aside-content .card-info #card-info-btn {
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(56, 189, 248, 0.16));
+  color: #e0f2fe;
+  font-weight: 500;
+  transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+#aside-content .card-info #card-info-btn:hover {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.48), rgba(56, 189, 248, 0.32));
+  border-color: var(--geek-accent);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+}
+
+[data-theme='light'] #aside-content .card-info #card-info-btn {
+  background: linear-gradient(135deg, #0284c7, #0ea5e9);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+#aside-content .card-info .card-info-social-icons .social-icon {
+  transition: color 0.2s ease;
+}
+
+#aside-content .card-info .card-info-social-icons .social-icon:hover {
+  color: var(--geek-accent);
+}
+
+#aside-content .card-tag-cloud a {
+  margin: 3px 4px;
+  padding: 2px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(56, 189, 248, 0.06);
+  font-size: 0.92em !important;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+[data-theme='dark'] #aside-content .card-tag-cloud a {
+  color: #cbd5e1 !important;
+}
+
+[data-theme='light'] #aside-content .card-tag-cloud a {
+  color: #334155 !important;
+}
+
+#aside-content .card-tag-cloud a:hover {
+  border-color: rgba(56, 189, 248, 0.48);
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--geek-accent) !important;
+}
+
+/* TOC active highlight */
+#aside-content #card-toc .toc-content .toc-link {
+  border-radius: 6px;
+  padding: 3px 8px;
+  border-left: 2px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+#aside-content #card-toc .toc-content .toc-link.active {
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--geek-accent);
+  border-left-color: var(--geek-accent);
+  font-weight: 600;
+}
+
+/* ---------- Article Content Typography & Code Blocks ---------- */
+.layout > #post,
+.layout > #page,
+.layout > #archive,
+.layout > #category,
+.layout > #tag {
+  padding: 38px 44px;
+}
+
+#article-container {
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+}
+
+#article-container h1,
+#article-container h2,
+#article-container h3 {
+  margin-top: 1.6em;
+  margin-bottom: 0.7em;
+  letter-spacing: 0.015em;
+}
+
+#article-container h2 {
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+#article-container a {
+  color: var(--geek-accent);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(56, 189, 248, 0.45);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+#article-container a:hover {
+  color: #7dd3fc;
+  border-bottom-color: #7dd3fc;
+}
+
+#article-container :not(pre) > code {
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-family: "JetBrains Mono", "Fira Code", Consolas, Menlo, monospace;
+}
+
+[data-theme='dark'] #article-container :not(pre) > code {
+  background: rgba(56, 189, 248, 0.13);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+}
+
+#article-container figure.highlight {
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: 0 10px 26px rgba(2, 6, 23, 0.35);
+  margin: 1.4em 0;
+}
+
+#article-container blockquote {
+  border-left: 3px solid var(--geek-accent);
+  border-radius: 0 10px 10px 0;
+  padding: 12px 18px;
+}
+
+#article-container img {
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+/* Post copyright card */
+[data-theme='dark'] #post .post-copyright {
+  border-radius: 12px;
+  border: 1px solid var(--geek-border-dark);
+  background: rgba(8, 15, 29, 0.55);
+}
+
+/* Pagination */
+#pagination .page-number,
+#pagination .extend {
+  border-radius: 8px;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+[data-theme='dark'] #pagination .page-number,
+[data-theme='dark'] #pagination .extend {
+  background: rgba(13, 22, 38, 0.78);
+  border: 1px solid var(--geek-border-dark);
+}
+
+#pagination .page-number.current {
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  border-color: transparent;
+  color: #06101f;
+  font-weight: 700;
+}
+
+/* ---------- Rightside Floating Controls ---------- */
+[data-theme='dark'] #rightside > div > button,
+[data-theme='dark'] #rightside > div > a {
+  border-radius: 9px;
+  background: rgba(13, 22, 38, 0.86);
+  border: 1px solid var(--geek-border-dark);
+  color: #cbd5e1;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+[data-theme='dark'] #rightside > div > button:hover,
+[data-theme='dark'] #rightside > div > a:hover {
+  border-color: var(--geek-accent);
+  color: var(--geek-accent);
+  background: rgba(14, 165, 233, 0.18);
+}
+
+/* ---------- Footer & ICP Filing Styling ---------- */
+#footer {
+  margin-top: 28px;
+  background: linear-gradient(180deg, rgba(6, 11, 22, 0.45) 0%, rgba(4, 8, 16, 0.92) 100%) !important;
+  border-top: 1px solid var(--geek-border-dark);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+[data-theme='light'] #footer {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.84) 0%, rgba(15, 23, 42, 0.95) 100%) !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+#footer-wrap {
+  padding: 28px 20px 30px;
+  color: #94a3b8;
+  font-size: 0.9em;
+  line-height: 1.9;
+}
+
+#footer-wrap a {
+  color: #cbd5e1;
+  transition: color 0.2s ease;
+}
+
+#footer-wrap a:hover {
+  color: var(--geek-accent);
+  text-decoration: none;
+}
+
+#footer-wrap .copyright {
+  color: #e2e8f0;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+#footer-wrap .framework-info {
+  margin-top: 2px;
+  font-size: 0.92em;
+  opacity: 0.85;
+}
+
+#footer-wrap .footer_custom_text {
+  margin-top: 10px;
+}
+
+#footer-wrap .footer_custom_text a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 42, 0.48);
+  color: #94a3b8;
+  font-size: 0.88em;
+  letter-spacing: 0.03em;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+#footer-wrap .footer_custom_text a:hover {
+  border-color: rgba(56, 189, 248, 0.48);
+  background: rgba(56, 189, 248, 0.12);
+  color: #e0f2fe;
+}
+
+/* ---------- Responsive Tweaks ---------- */
+@media screen and (max-width: 768px) {
+  #nav {
+    padding: 0 16px;
+  }
+
+  #page-header.full_page {
+    height: 50vh;
+  }
+
+  #page-header #site-subtitle {
+    font-size: 0.95em;
+  }
+
+  .layout {
+    padding: 20px 12px;
+  }
+
+  #recent-posts > .recent-post-item {
+    height: auto;
+  }
+
+  #recent-posts > .recent-post-item > .recent-post-info {
+    padding: 18px 20px 24px;
+  }
+
+  .layout > #post,
+  .layout > #page,
+  .layout > #archive,
+  .layout > #category,
+  .layout > #tag {
+    padding: 22px 18px;
+  }
+}
+
+/* ---------- Accessibility: Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
