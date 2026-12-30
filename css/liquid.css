@@ -1,0 +1,3129 @@
+/* Liquid theme appearance layer.
+   The theme core stays untouched; site-specific looks live here.
+   Background AVIF overrides are generated from `liquid.background.avif`
+   in the theme config, so no image path is hard-coded in this file. */
+
+/* Preserve the original single-column layout after hiding the aside. */
+.layout.hide-aside {
+  max-width: 100%;
+}
+
+@media screen and (min-width: 900px) {
+  html.hide-aside .layout > div:first-child {
+    width: 100%;
+  }
+}
+
+/* The copyright block in the original design has no decorative corner icon. */
+.post-copyright:before {
+  display: none !important;
+}
+
+/* 分享按钮使用页面已加载的 Font Awesome。
+   旧 share.min.css 用 `.social-share *` 强制了不存在的 socialshare 字体，
+   这里用更高优先级的选择器（含 ::before）把它覆盖掉。 */
+.social-share .social-share-icon,
+.social-share .social-share-icon::before,
+.social-share .social-share-icon::after,
+.post-share .social-share .social-share-icon,
+.post-share .social-share .social-share-icon::before {
+  /* CDN 未锁版本：家族名随版本变化，按新旧顺序回退。 */
+  font-family: "Font Awesome 7 Brands", "Font Awesome 6 Brands", "Font Awesome 5 Brands" !important;
+  font-weight: 400 !important;
+}
+
+.social-share .social-share-icon {
+  display: inline-block !important;
+  width: 32px !important;
+  height: 32px !important;
+  font-size: 16px !important;
+  line-height: 32px !important;
+  color: var(--font-color) !important;
+  background: none !important;
+  border: 1px solid var(--font-color) !important;
+  opacity: 0.78;
+  vertical-align: middle;
+}
+
+.social-share .icon-weibo::before { content: "\f18a" !important; }
+.social-share .icon-wechat::before { content: "\f1d7" !important; }
+.social-share .icon-qq::before { content: "\f1d6" !important; }
+.social-share .icon-facebook::before { content: "\f39e" !important; }
+.social-share .icon-twitter::before { content: "\e61b" !important; }
+
+.social-share .social-share-icon:hover {
+  background: transparent !important;
+  color: var(--font-color) !important;
+  opacity: 1;
+}
+
+/* 站点强调色统一改为中性灰：按钮、滚动条、加载底色、页眉页脚兜底色。 */
+:root {
+  --btn-bg: #e8e8e8;
+  --btn-color: #333;
+  --btn-hover-color: #d6d6d6;
+  --scrollbar-color: #c9c9c9;
+  --preloader-bg: #f2f2f2;
+  --preloader-color: #6b6b6b;
+}
+
+/* 黑夜需要深底浅图标，覆盖上面的浅色值。 */
+[data-theme='dark'] {
+  --btn-bg: #3a3a3a;
+  --btn-color: rgba(255, 255, 255, 0.9);
+  --btn-hover-color: #4d4d4d;
+  --scrollbar-color: #6a6a6a;
+  --preloader-bg: #1e1e1e;
+  --preloader-color: rgba(255, 255, 255, 0.75);
+}
+
+/* 侧栏作者卡：黑夜按钮和图标一律纯白，避免灰底灰字。 */
+[data-theme='dark'] #aside-content .card-info #card-info-btn,
+[data-theme='dark'] #aside-content .card-info #card-info-btn i,
+[data-theme='dark'] #aside-content .card-info #card-info-btn span {
+  color: #fff !important;
+}
+
+[data-theme='dark'] #aside-content .card-info .card-info-social-icons .social-icon,
+[data-theme='dark'] #aside-content .card-info .card-info-social-icons .social-icon i {
+  color: #fff !important;
+}
+
+/* 文章标题：悬停时在左侧淡入 H2/H3 这样的层级标签。 */
+#article-container h1,
+#article-container h2,
+#article-container h3,
+#article-container h4,
+#article-container h5,
+#article-container h6 {
+  position: relative;
+  scroll-margin-top: 76px;
+}
+
+#article-container h1::before,
+#article-container h2::before,
+#article-container h3::before,
+#article-container h4::before,
+#article-container h5::before,
+#article-container h6::before {
+  content: attr(data-heading-level);
+  position: absolute;
+  top: 0.5em;
+  right: calc(100% + 4px);
+  color: var(--font-color);
+  font-size: 0.6em;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+#article-container h1:hover::before,
+#article-container h2:hover::before,
+#article-container h3:hover::before,
+#article-container h4:hover::before,
+#article-container h5:hover::before,
+#article-container h6:hover::before {
+  opacity: 0.45;
+  transform: translateX(0);
+}
+
+@media screen and (max-width: 768px) {
+  #article-container :is(h1, h2, h3, h4, h5, h6)::before {
+    right: calc(100% + 2px);
+    font-size: 0.5em;
+  }
+}
+
+/* 吸顶导航里的返回箭头：只在收起后出现，与标题和右侧菜单共享同一高度与水平中线。 */
+#page-header.nav-fixed #nav #blog-info {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 36px;
+  min-width: 0;
+  padding-right: 16px;
+  overflow: hidden;
+}
+
+#nav .nav-back {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 0.88em;
+  line-height: 1;
+  opacity: 0.65;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+#nav .nav-back i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+#page-header.nav-fixed #nav .nav-back,
+html:not(.solid-bg) #page-header.nav-morph-ready:not(.full_page) > #nav.nav-docked .nav-back {
+  display: inline-flex;
+}
+
+#page-header.nav-fixed #nav #blog-info > a.nav-page-title,
+html:not(.solid-bg) #page-header.nav-morph-ready:not(.full_page) > #nav.nav-docked #blog-info > a.nav-page-title {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  min-width: 0;
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+#page-header.nav-fixed #nav #blog-info > a.nav-page-title .site-name,
+html:not(.solid-bg) #page-header.nav-morph-ready:not(.full_page) > #nav.nav-docked #blog-info > a.nav-page-title .site-name {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+html:not(.solid-bg) #page-header.nav-morph-ready:not(.full_page) > #nav.nav-docked #blog-info > .nav-site-title {
+  display: none;
+}
+
+#nav .nav-back:hover {
+  opacity: 1;
+}
+
+/* 标题和返回按钮独立响应悬停，不继承父容器的蓝色 hover。 */
+#page-header.nav-fixed #nav #blog-info,
+#page-header.nav-fixed #nav #blog-info:hover {
+  color: var(--font-color);
+}
+
+#page-header #nav #blog-info .nav-page-title,
+#page-header #nav #blog-info .nav-back {
+  color: var(--font-color) !important;
+}
+
+#page-header #nav #blog-info .nav-page-title:hover,
+#page-header #nav #blog-info .nav-back:hover {
+  color: #666 !important;
+}
+
+[data-theme='dark'] #page-header #nav #blog-info .nav-page-title:hover,
+[data-theme='dark'] #page-header #nav #blog-info .nav-back:hover {
+  color: #ccc !important;
+}
+
+/* 正文标题随滚动缩小淡出，和导航栏里的小标题交接。 */
+#post-info .post-title {
+  will-change: transform, opacity;
+}
+
+/* 单一背景：置顶层只画文字，正文在其下方裁切。 */
+#post .reading-heading-rail {
+  position: sticky;
+  top: 60px;
+  z-index: 3;
+  height: 0;
+  pointer-events: none;
+}
+
+#post .reading-heading-button {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 4px 0 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: var(--font-color);
+  text-align: left;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+#post .reading-heading-button[hidden] {
+  display: none;
+}
+
+/* 纯色模式下的吸顶导航也改成实色，省掉一层模糊。 */
+html.solid-bg #page-header.nav-fixed > #nav,
+html.solid-bg #page-header.not-top-img > #nav {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html.solid-bg:not([data-theme='dark']) #page-header.nav-fixed > #nav,
+html.solid-bg:not([data-theme='dark']) #page-header.not-top-img > #nav {
+  background: #fff;
+}
+
+html.solid-bg[data-theme='dark'] #page-header.nav-fixed > #nav,
+html.solid-bg[data-theme='dark'] #page-header.not-top-img > #nav {
+  background: #1e1e1e;
+}
+
+/* 纯色模式下其余玻璃块同样改成实色。 */
+html.solid-bg #article-container .shuoshuo-item,
+html.solid-bg .type-404 .error-content,
+html.solid-bg .layout .pagination > *:not(.space) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html.solid-bg:not([data-theme='dark']) #article-container .shuoshuo-item,
+html.solid-bg:not([data-theme='dark']) .type-404 .error-content,
+html.solid-bg:not([data-theme='dark']) .layout .pagination > *:not(.space) {
+  background: #fff;
+}
+
+html.solid-bg[data-theme='dark'] #article-container .shuoshuo-item,
+html.solid-bg[data-theme='dark'] .type-404 .error-content,
+html.solid-bg[data-theme='dark'] .layout .pagination > *:not(.space) {
+  background: #2a2a2a;
+}
+
+/* 只有阅读文章时的正文用思源宋体，其余页面一律思源黑体。 */
+#post #article-container {
+  font-family: "Noto Serif SC Variable", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
+}
+
+/* 正文里的代码仍然用等宽字体。 */
+#post #article-container pre,
+#post #article-container code,
+#post #article-container kbd {
+  font-family: "JetBrains Mono", "Consolas", monospace;
+}
+
+/* 行内代码改成中性灰，不再用红色。代码块仍保留高亮配色。 */
+#article-container :not(pre) > code,
+.container :not(pre) > code {
+  padding: 2px 5px;
+  border-radius: 4px;
+  color: #3d3d3d;
+  background: rgba(128, 128, 128, 0.16);
+}
+
+[data-theme='dark'] #article-container :not(pre) > code,
+[data-theme='dark'] .container :not(pre) > code {
+  color: #e8e8e8;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* 代码块：在内置 light 主题基础上微调为朴素中性灰，并补齐黑夜语法配色。 */
+:root {
+  --hl-color: #24292f;
+  --hl-bg: #f6f6f7;
+  --hltools-bg: #efefeff2;
+  --hltools-color: rgba(36, 41, 47, 0.62);
+  --hlnumber-bg: #f6f6f7;
+  --hlnumber-color: rgba(36, 41, 47, 0.34);
+  --hlscrollbar-bg: rgba(0, 0, 0, 0.16);
+  --hlexpand-bg: linear-gradient(180deg, rgba(246, 246, 247, 0.55), rgba(246, 246, 247, 0.96));
+}
+
+[data-theme='dark'] {
+  --hl-color: rgba(255, 255, 255, 0.86);
+  --hl-bg: #222224;
+  --hltools-bg: #29292c;
+  --hltools-color: rgba(255, 255, 255, 0.56);
+  --hlnumber-bg: #222224;
+  --hlnumber-color: rgba(255, 255, 255, 0.32);
+  --hlscrollbar-bg: rgba(255, 255, 255, 0.18);
+  --hlexpand-bg: linear-gradient(180deg, rgba(34, 34, 36, 0.55), rgba(34, 34, 36, 0.96));
+}
+
+#article-container figure.highlight,
+.container figure.highlight {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+[data-theme='dark'] #article-container figure.highlight,
+[data-theme='dark'] .container figure.highlight {
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+#article-container .highlight-tools,
+.container .highlight-tools {
+  height: 36px;
+  padding: 0 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+[data-theme='dark'] #article-container .highlight-tools,
+[data-theme='dark'] .container .highlight-tools {
+  border-bottom-color: rgba(255, 255, 255, 0.07);
+}
+
+#article-container .highlight-tools .code-lang,
+.container .highlight-tools .code-lang {
+  font-family: "JetBrains Mono", "Consolas", monospace;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-transform: none;
+  padding: 0;
+}
+
+#article-container .highlight-tools i,
+.container .highlight-tools i {
+  opacity: 0.72;
+}
+
+#article-container .highlight-tools i:hover,
+.container .highlight-tools i:hover {
+  color: var(--hl-color);
+  opacity: 1;
+}
+
+[data-theme='dark'] figure.highlight pre .comment {
+  color: #8b949e;
+}
+
+[data-theme='dark'] figure.highlight pre .keyword,
+[data-theme='dark'] figure.highlight pre .title,
+[data-theme='dark'] figure.highlight pre .tag {
+  color: #79c0ff;
+}
+
+[data-theme='dark'] figure.highlight pre .variable,
+[data-theme='dark'] figure.highlight pre .attribute,
+[data-theme='dark'] figure.highlight pre .regexp,
+[data-theme='dark'] figure.highlight pre .tag .name,
+[data-theme='dark'] figure.highlight pre .css .class {
+  color: #ff7b72;
+}
+
+[data-theme='dark'] figure.highlight pre .number,
+[data-theme='dark'] figure.highlight pre .preprocessor,
+[data-theme='dark'] figure.highlight pre .literal,
+[data-theme='dark'] figure.highlight pre .params,
+[data-theme='dark'] figure.highlight pre .constant,
+[data-theme='dark'] figure.highlight pre .command {
+  color: #ffa657;
+}
+
+[data-theme='dark'] figure.highlight pre .built_in {
+  color: #e3b341;
+}
+
+[data-theme='dark'] figure.highlight pre .string,
+[data-theme='dark'] figure.highlight pre .value,
+[data-theme='dark'] figure.highlight pre .header,
+[data-theme='dark'] figure.highlight pre .special,
+[data-theme='dark'] figure.highlight pre .formula {
+  color: #7ee787;
+}
+
+[data-theme='dark'] figure.highlight pre .function,
+[data-theme='dark'] figure.highlight pre .meta,
+[data-theme='dark'] figure.highlight pre .tag .attr {
+  color: #d2a8ff;
+}
+
+/* 引用块改成 GitHub 式的纯竖线，去掉圆角和彩色底。 */
+#article-container blockquote,
+.post-content blockquote {
+  border-left: 4px solid rgba(0, 0, 0, 0.18) !important;
+  border-radius: 0 !important;
+  background: rgba(0, 0, 0, 0.03) !important;
+  color: var(--font-color) !important;
+}
+
+[data-theme='dark'] #article-container blockquote,
+[data-theme='dark'] .post-content blockquote {
+  border-left-color: rgba(255, 255, 255, 0.26) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+
+/* 图片没加载出来时，页眉和页脚原本会闪主题蓝，改成中性底色。 */
+#page-header,
+#footer {
+  background-color: #f0f0f0;
+}
+
+[data-theme='dark'] #page-header,
+[data-theme='dark'] #footer {
+  background-color: #1e1e1e;
+}
+
+/* 版权框、标签和框内链接改成跟随正文颜色，不再用浅蓝色。 */
+#post .post-copyright,
+#post .post-copyright .post-copyright-meta,
+#post .post-copyright .post-copyright-info,
+#post .post-copyright .post-copyright-info a,
+#post .post-meta__tags {
+  color: var(--font-color);
+}
+
+#post .post-copyright {
+  border-color: color-mix(in srgb, var(--font-color) 28%, transparent);
+}
+
+#post .post-meta__tags {
+  border-color: color-mix(in srgb, var(--font-color) 45%, transparent);
+}
+
+#post .post-meta__tags:hover {
+  background: color-mix(in srgb, var(--font-color) 12%, transparent);
+  color: var(--font-color);
+}
+
+/* 文章末尾的标签胶囊改成素灰，不再用主题蓝。 */
+#post .post-meta__tags,
+#post .post-meta__tag-list a {
+  color: #6f6f6f !important;
+  border-color: rgba(111, 111, 111, 0.45) !important;
+}
+
+#post .post-meta__tags:hover,
+#post .post-meta__tag-list a:hover {
+  background: rgba(0, 0, 0, 0.06) !important;
+  color: #2b2b2b !important;
+}
+
+[data-theme='dark'] #post .post-meta__tags,
+[data-theme='dark'] #post .post-meta__tag-list a {
+  color: #b6b6b6 !important;
+  border-color: rgba(182, 182, 182, 0.45) !important;
+}
+
+[data-theme='dark'] #post .post-meta__tags:hover,
+[data-theme='dark'] #post .post-meta__tag-list a:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #f2f2f2 !important;
+}
+
+/* Slightly lighter dark surfaces, matching the previous site appearance. */
+[data-theme='dark'] {
+  --global-bg: #2e2e2e;
+  --card-bg: #383838;
+  --sidebar-bg: #3e3e3e;
+  --btn-hover-color: #7a7a7a;
+  --btn-bg: #454545;
+}
+
+/* 纯色背景由右下角按钮切换。页眉、页面和页脚共用一个颜色，滤镜遮罩一并去掉。 */
+html.solid-bg body,
+html.solid-bg #web_bg,
+html.solid-bg #page-header,
+html.solid-bg #footer {
+  background-color: var(--solid-bg, #efefef) !important;
+  background-image: none !important;
+}
+
+html.solid-bg #page-header {
+  transition: none;
+}
+
+html.solid-bg #web_bg::before,
+html.solid-bg[data-theme='dark'] #web_bg::before,
+html.solid-bg[data-theme='dark'] #web_bg:before,
+html.solid-bg #page-header:before,
+html.solid-bg #footer:before {
+  content: none;
+}
+
+/* 首页不再铺满一屏。标题留在导航下面，当成普通标题。 */
+/* 注意：这里不能给 #page-header 加左右 padding，
+   否则绝对定位的 #nav 会从内容盒开始，左侧露出一块空隙。 */
+html.solid-bg #page-header.full_page {
+  height: auto;
+  min-height: 0;
+  padding: 108px 0 28px;
+  background-attachment: scroll;
+}
+
+/* 文章页和其他内页也一样收紧页眉，别留一大片空白。 */
+html.solid-bg #page-header.post-bg,
+html.solid-bg #page-header.not-home-page {
+  height: auto;
+  min-height: 0;
+  padding: 96px 0 24px;
+  background-attachment: scroll;
+}
+
+html.solid-bg #page-header.post-bg #post-info,
+html.solid-bg #page-header.not-home-page #page-site-info {
+  position: static;
+  top: auto;
+  bottom: auto;
+  padding: 0;
+  transform: none;
+}
+
+/* 页面标题原来靠页眉的左右内边距缩进，现在补回到标题本身。 */
+html.solid-bg #page-header.not-home-page #page-site-info {
+  padding: 0 20px;
+}
+
+html.solid-bg #page-header.full_page #site-info {
+  position: static;
+  top: auto;
+  padding: 0 20px;
+}
+
+html.solid-bg #page-header #scroll-down {
+  display: none;
+}
+
+html.solid-bg:not([data-theme='dark']) #page-header #site-title,
+html.solid-bg:not([data-theme='dark']) #page-header #site-subtitle,
+html.solid-bg:not([data-theme='dark']) #page-header #page-site-info,
+html.solid-bg:not([data-theme='dark']) #page-header #post-info,
+html.solid-bg:not([data-theme='dark']) #page-header #post-info .post-title,
+html.solid-bg:not([data-theme='dark']) #page-header #post-meta,
+html.solid-bg:not([data-theme='dark']) #page-header #post-meta a,
+html.solid-bg:not([data-theme='dark']) #page-header #nav,
+html.solid-bg:not([data-theme='dark']) #page-header #nav a,
+html.solid-bg:not([data-theme='dark']) #page-header #nav span.site-page,
+html.solid-bg:not([data-theme='dark']) #page-header #nav button.site-page,
+html.solid-bg:not([data-theme='dark']) #page-header #blog-info,
+html.solid-bg:not([data-theme='dark']) #page-header #toggle-menu,
+html.solid-bg:not([data-theme='dark']) #footer,
+html.solid-bg:not([data-theme='dark']) #footer a {
+  color: var(--solid-fg, #2c3138);
+  text-shadow: none;
+}
+
+html.solid-bg:not([data-theme='dark']) #page-header #nav a:hover,
+html.solid-bg:not([data-theme='dark']) #page-header #nav span.site-page:hover,
+html.solid-bg:not([data-theme='dark']) #page-header #nav button.site-page:hover,
+html.solid-bg:not([data-theme='dark']) #page-header #toggle-menu:hover {
+  color: var(--solid-fg, #2c3138);
+}
+
+/* 页脚包装层原本单独指定浅色文字，不能只设置 #footer 的继承色。 */
+html.solid-bg:not([data-theme='dark']) #footer #footer-wrap,
+html.solid-bg:not([data-theme='dark']) #footer #footer-wrap a {
+  color: #505050;
+  text-shadow: none;
+}
+
+html.solid-bg[data-theme='dark'] #footer #footer-wrap,
+html.solid-bg[data-theme='dark'] #footer #footer-wrap a {
+  color: #c6c6c6;
+  text-shadow: none;
+}
+
+/* 纯色没有背景可透。白天用白卡片，黑夜用比背景略浅的实色。 */
+html.solid-bg #recent-posts .recent-post-item,
+html.solid-bg #recent-posts .home-announcement,
+html.solid-bg #aside-content .card-widget,
+html.solid-bg #post,
+html.solid-bg #archive,
+html.solid-bg #tag,
+html.solid-bg #category,
+html.solid-bg #page,
+html.solid-bg .music-dock,
+html.solid-bg .music-dock-playlist {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html.solid-bg:not([data-theme='dark']) #aside-content .card-widget,
+html.solid-bg:not([data-theme='dark']) #post,
+html.solid-bg:not([data-theme='dark']) #archive,
+html.solid-bg:not([data-theme='dark']) #tag,
+html.solid-bg:not([data-theme='dark']) #category,
+html.solid-bg:not([data-theme='dark']) #page,
+html.solid-bg:not([data-theme='dark']) .music-dock,
+html.solid-bg:not([data-theme='dark']) .music-dock-playlist,
+html.solid-bg:not([data-theme='dark']) #recent-posts .recent-post-item,
+html.solid-bg:not([data-theme='dark']) #recent-posts .home-announcement {
+  background: #fff;
+}
+
+html.solid-bg[data-theme='dark'] #recent-posts .recent-post-item,
+html.solid-bg[data-theme='dark'] #recent-posts .home-announcement,
+html.solid-bg[data-theme='dark'] #aside-content .card-widget,
+html.solid-bg[data-theme='dark'] #post,
+html.solid-bg[data-theme='dark'] #archive,
+html.solid-bg[data-theme='dark'] #tag,
+html.solid-bg[data-theme='dark'] #category,
+html.solid-bg[data-theme='dark'] #page,
+html.solid-bg[data-theme='dark'] .music-dock,
+html.solid-bg[data-theme='dark'] .music-dock-playlist {
+  background: #2a2a2a;
+}
+
+#bg-toggle.is-solid i::before {
+  content: '\f576';
+}
+
+/* 让背景融入日夜模式，而不是覆盖页面原本的白色或深色底色。 */
+#web_bg::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme='dark'] #web_bg::before {
+  background: rgba(0, 0, 0, 0.54);
+}
+
+/* 玻璃效果参数：对齐 liquidglass-kde-widgets (LiquidGlass.qml + liquidglass.frag) 的光学参数 */
+:root {
+  --glass-tint: rgba(255, 255, 255, 0.70);
+  --glass-reading-tint: rgba(255, 255, 255, 0.80);
+  --glass-solid: rgba(250, 252, 255, 0.96);
+  --glass-blur: 14px;
+  --glass-saturate: 165%;
+  --glass-radius: 26px;
+  --glass-roundness: 5.5;
+  --glass-refract-thickness: 35;
+  --glass-refract-ior: 1.70;
+  --glass-refract-scale: 65;
+  --glass-chroma-strength: 0.35;
+  --glass-spec-strength: 0.70;
+  --glass-border: rgba(255, 255, 255, 0.45);
+  --glass-shadow: rgba(20, 32, 54, 0.16);
+  --glass-shadow-hover: rgba(20, 32, 54, 0.24);
+  /* 下面每一处单独调，改一个不会带动另一个。 */
+  --home-bg: rgba(255, 255, 255, 0.70);
+  --home-blur: 14px;
+  --home-saturate: 165%;
+  --series-bg: rgba(255, 255, 255, 0.80);
+  --series-blur: 14px;
+  --series-saturate: 165%;
+  --post-bg: rgba(255, 255, 255, 0.70);
+  --post-blur: 14px;
+  --post-saturate: 165%;
+  --archive-bg: rgba(255, 255, 255, 0.80);
+  --archive-blur: 14px;
+  --archive-saturate: 165%;
+  --tag-bg: rgba(255, 255, 255, 0.80);
+  --tag-blur: 14px;
+  --tag-saturate: 165%;
+  --category-bg: rgba(255, 255, 255, 0.80);
+  --category-blur: 14px;
+  --category-saturate: 165%;
+  --page-bg: rgba(255, 255, 255, 0.80);
+  --page-blur: 14px;
+  --page-saturate: 165%;
+  --aside-bg: rgba(255, 255, 255, 0.70);
+  --aside-blur: 14px;
+  --aside-saturate: 165%;
+}
+
+[data-theme='dark'] {
+  --glass-tint: rgba(28, 28, 28, 0.72);
+  --glass-reading-tint: rgba(32, 32, 32, 0.82);
+  --glass-solid: rgba(30, 30, 30, 0.97);
+  --glass-blur: 14px;
+  --glass-saturate: 165%;
+  --glass-spec-strength: 0.75;
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-shadow: rgba(0, 0, 0, 0.32);
+  --glass-shadow-hover: rgba(0, 0, 0, 0.44);
+  --home-bg: rgba(28, 28, 28, 0.72);
+  --series-bg: rgba(32, 32, 32, 0.82);
+  --post-bg: rgba(28, 28, 28, 0.72);
+  --archive-bg: rgba(32, 32, 32, 0.82);
+  --tag-bg: rgba(32, 32, 32, 0.82);
+  --category-bg: rgba(32, 32, 32, 0.82);
+  --page-bg: rgba(32, 32, 32, 0.82);
+  --aside-bg: rgba(28, 28, 28, 0.72);
+}
+
+#article-container .shuoshuo-item,
+.type-404 .error-content,
+.layout .pagination > *:not(.space) {
+  background: var(--glass-tint);
+  border: none;
+  border-radius: var(--glass-radius);
+  box-shadow:
+    0 16px 40px -12px var(--glass-shadow),
+    0 4px 12px -4px var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-backdrop, blur(var(--glass-blur)) saturate(var(--glass-saturate)));
+  backdrop-filter: var(--glass-backdrop, blur(var(--glass-blur)) saturate(var(--glass-saturate)));
+}
+
+/* 首页卡片。不含专栏总览。 */
+#recent-posts:not(.series-directory) .recent-post-item,
+#recent-posts:not(.series-directory) .home-announcement {
+  background: var(--home-bg);
+  border: none;
+  border-radius: var(--glass-radius);
+  box-shadow:
+    0 16px 40px -12px var(--glass-shadow),
+    0 4px 12px -4px var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--home-blur)) saturate(var(--home-saturate));
+  backdrop-filter: blur(var(--home-blur)) saturate(var(--home-saturate));
+}
+
+/* 专栏总览的每一块。 */
+#recent-posts.series-directory .recent-post-item {
+  background: var(--series-bg);
+  border: none;
+  border-radius: var(--glass-radius);
+  box-shadow:
+    0 16px 40px -12px var(--glass-shadow),
+    0 4px 12px -4px var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--series-blur)) saturate(var(--series-saturate));
+  backdrop-filter: blur(var(--series-blur)) saturate(var(--series-saturate));
+}
+
+/* 正文。 */
+#post {
+  background: var(--post-bg);
+  border: none;
+  border-radius: var(--glass-radius);
+  box-shadow:
+    0 16px 40px -12px var(--glass-shadow),
+    0 4px 12px -4px var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--post-blur)) saturate(var(--post-saturate));
+  backdrop-filter: blur(var(--post-blur)) saturate(var(--post-saturate));
+}
+
+/* 归档。 */
+#archive {
+  background: var(--archive-bg);
+  border: none;
+  border-radius: var(--glass-radius);
+  box-shadow:
+    0 16px 40px -12px var(--glass-shadow),
+    0 4px 12px -4px var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--archive-blur)) saturate(var(--archive-saturate));
+  backdrop-filter: blur(var(--archive-blur)) saturate(var(--archive-saturate));
+}
+
+/* 标签。 */
+#tag {
+  background: var(--tag-bg);
+  border: none;
+  border-radius: var(--glass-radius);
+  box-shadow:
+    0 16px 40px -12px var(--glass-shadow),
+    0 4px 12px -4px var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--tag-blur)) saturate(var(--tag-saturate));
+  backdrop-filter: blur(var(--tag-blur)) saturate(var(--tag-saturate));
+}
+
+/* 分类。 */
+#category {
+  background: var(--category-bg);
+  border: none;
+  border-radius: var(--glass-radius);
+  box-shadow:
+    0 16px 40px -12px var(--glass-shadow),
+    0 4px 12px -4px var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--category-blur)) saturate(var(--category-saturate));
+  backdrop-filter: blur(var(--category-blur)) saturate(var(--category-saturate));
+}
+
+/* 音乐、友链，以及点进某一专栏后的文章列表。 */
+#page {
+  background: var(--page-bg);
+  border: none;
+  border-radius: var(--glass-radius);
+  box-shadow:
+    0 16px 40px -12px var(--glass-shadow),
+    0 4px 12px -4px var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--page-blur)) saturate(var(--page-saturate));
+  backdrop-filter: blur(var(--page-blur)) saturate(var(--page-saturate));
+}
+
+/* 侧栏。折射高光仍由 liquid-glass.js 写到 --glass-backdrop。 */
+#aside-content .card-widget {
+  background: var(--aside-bg);
+  border: none;
+  border-radius: var(--glass-radius);
+  box-shadow:
+    0 16px 40px -12px var(--glass-shadow),
+    0 4px 12px -4px var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-backdrop, blur(var(--aside-blur)) saturate(var(--aside-saturate)));
+  backdrop-filter: var(--glass-backdrop, blur(var(--aside-blur)) saturate(var(--aside-saturate)));
+}
+
+/* 仅在毛玻璃模式裁剪圆角矩形外的 backdrop-filter 溢出残影；纯色模式保留完整投影，避免侧栏卡片阴影被裁掉。 */
+html:not(.solid-bg) #recent-posts .recent-post-item,
+html:not(.solid-bg) #recent-posts .home-announcement,
+html:not(.solid-bg) #aside-content .card-widget,
+html:not(.solid-bg) #article-container .shuoshuo-item,
+html:not(.solid-bg) .type-404 .error-content,
+html:not(.solid-bg) .layout .pagination > *:not(.space) {
+  clip-path: inset(0 round var(--glass-radius));
+}
+
+/* 两种主题共用白底分页按钮和带阴影的白点。 */
+.layout .pagination > .space {
+  position: relative;
+  color: transparent;
+  text-shadow: none;
+}
+
+.layout .pagination > .space::before {
+  content: "•••";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: .2em;
+  color: rgba(255, 255, 255, .98);
+  font-size: .9em;
+  font-weight: 800;
+  letter-spacing: .2em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .6);
+}
+
+html .layout #pagination .pagination > a:not(.space) {
+  background: #fff;
+  color: #343434;
+}
+
+html .layout #pagination .pagination > a:not(.space):hover,
+html .layout #pagination .pagination > a:not(.space):focus-visible {
+  background: #d4d4d4;
+  color: #171717;
+}
+
+html .layout #pagination .pagination > .page-number.current {
+  background: #555;
+  color: #fff;
+}
+
+#recent-posts .recent-post-item:hover,
+#recent-posts .home-announcement:hover,
+#aside-content .card-widget:hover,
+.layout > div:first-child:not(.nc):hover,
+#article-container .shuoshuo-item:hover,
+.type-404 .error-content:hover {
+  box-shadow:
+    0 20px 46px -12px var(--glass-shadow-hover),
+    0 6px 14px -4px var(--glass-shadow);
+}
+
+/* 纯色白天模式：细描边 + 轻投影，让正文和侧栏卡片与底色层次清晰、互不融在一起。 */
+html.solid-bg:not([data-theme='dark']) #recent-posts .recent-post-item,
+html.solid-bg:not([data-theme='dark']) #recent-posts .home-announcement,
+html.solid-bg:not([data-theme='dark']) #aside-content .card-widget,
+html.solid-bg:not([data-theme='dark']) #post,
+html.solid-bg:not([data-theme='dark']) #archive,
+html.solid-bg:not([data-theme='dark']) #tag,
+html.solid-bg:not([data-theme='dark']) #category,
+html.solid-bg:not([data-theme='dark']) #page,
+html.solid-bg:not([data-theme='dark']) #article-container .shuoshuo-item,
+html.solid-bg:not([data-theme='dark']) .type-404 .error-content {
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow:
+    0 6px 20px -6px rgba(15, 23, 42, 0.09),
+    0 1px 4px -1px rgba(15, 23, 42, 0.05);
+}
+
+html.solid-bg:not([data-theme='dark']) #recent-posts .recent-post-item:hover,
+html.solid-bg:not([data-theme='dark']) #recent-posts .home-announcement:hover,
+html.solid-bg:not([data-theme='dark']) #aside-content .card-widget:hover,
+html.solid-bg:not([data-theme='dark']) .layout > div:first-child:not(.nc):hover,
+html.solid-bg:not([data-theme='dark']) #article-container .shuoshuo-item:hover,
+html.solid-bg:not([data-theme='dark']) .type-404 .error-content:hover {
+  box-shadow:
+    0 10px 26px -6px rgba(15, 23, 42, 0.13),
+    0 2px 6px -1px rgba(15, 23, 42, 0.07);
+}
+
+/* 纯色模式与黑夜模式下都不再给侧栏单独绘制白色发光高光边，保持与主栏卡片完全一致。 */
+html.solid-bg .liquid-glass::after,
+[data-theme='dark'] #aside-content .card-widget.liquid-glass::after {
+  content: none;
+}
+
+/* 顶栏液态玻璃光学表面层默认隐藏（纯色模式下零开销） */
+#nav > .nav-bar-glass,
+#nav #menus > .nav-glass-canvas,
+#nav #menus > .nav-pill-glass,
+#nav #menus > .nav-hover-lens {
+  display: none;
+  pointer-events: none;
+}
+
+#nav > #blog-info,
+#nav > #menus {
+  position: relative;
+  z-index: 1;
+}
+
+/* 层叠顺序：.nav-glass-canvas / .nav-pill-glass (0) < .nav-hover-lens (1) < 菜单文字与图标 (2) < More 下拉菜单 (12)，
+ * 保证按钮背后的油画与玻璃能实时折射色散，而文字与图标永远锐利不发糊。 */
+#nav #menus > :not(.nav-glass-canvas):not(.nav-pill-glass):not(.nav-hover-lens) {
+  position: relative;
+  z-index: 2;
+}
+
+#nav .menus_items .menus_item .menus_item_child {
+  z-index: 12;
+}
+
+/* 首页顶栏左上角标题：页首隐藏，下滑时承接大标题丝滑飞入。 */
+#nav .nav-site-title {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+}
+
+#nav .nav-home-title {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.96em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  color: var(--font-color);
+  text-shadow: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+html.solid-bg #page-header.full_page.nav-fixed #nav .nav-home-title {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 有背景模式下的苹果风真光学液态玻璃顶栏与交互动效：
+ * 1) 顶部居中胶囊 (.nav-pill-glass)：约 510×46px，0px 模糊 + Snell 折射 + 3 通道 R/G/B 色散；
+ * 2) 悬停滑动液态玻璃透镜 (.nav-hover-lens)：类似 iOS 26 水滴按钮，弹簧平滑跟随选项滑动，
+ *    并随滑动速度实时增强/舒缓 3 通道 R/G/B 光学色散；
+ * 3) 下滑平滑过渡 (.nav-morph-ready)：#menus 以纯 GPU transform 从居中丝滑过渡到右侧，
+ *    首页大标题（#site-title）同步平滑缩放飞入左上角并无缝交接给 .nav-home-title；
+ * 4) 滚动全宽栏 (.nav-bar-glass)：1×60px 1D 底边折射条纹 + 2px 轻模糊。 */
+
+/* ===== 连续滚动过渡模式（有背景图模式，桌面端与移动端通用） ===== */
+html:not(.solid-bg) #page-header.nav-morph-ready > #nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 91;
+  width: 100%;
+  height: 60px;
+  padding: 0 14px 0 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  pointer-events: auto;
+}
+
+html:not(.solid-bg) #page-header.nav-morph-ready > #nav #blog-info {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  height: 36px;
+  min-width: 0;
+  padding-right: 16px;
+  overflow: hidden;
+}
+
+/* 内页（如文章页）左侧返回+标题在导航停靠后再平滑淡入 */
+html:not(.solid-bg) #page-header.nav-morph-ready:not(.full_page) > #nav:not(.nav-docked) #blog-info {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+html:not(.solid-bg) #page-header.nav-morph-ready:not(.full_page) > #nav.nav-docked #blog-info {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.24s ease;
+}
+
+html:not(.solid-bg) #page-header.nav-morph-ready > #nav #menus {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 23px;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  will-change: transform;
+  box-shadow:
+    0 10px 26px -6px rgba(0, 0, 0, calc(0.20 * var(--nav-pill-opacity, 1))),
+    0 2px 8px -2px rgba(0, 0, 0, calc(0.08 * var(--nav-pill-opacity, 1)));
+}
+
+html:not(.solid-bg) #page-header.nav-morph-ready > #nav:not(.nav-pill-hidden) #menus.has-webgl-glass > .nav-glass-canvas,
+html:not(.solid-bg) #page-header:not(.nav-morph-ready):not(.nav-fixed):not(.not-top-img) > #nav #menus.has-webgl-glass > .nav-glass-canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* WebGL 液态玻璃就绪后隐藏 CSS/SVG 胶囊回退层，避免双层叠边与重复模糊 */
+html:not(.solid-bg) #page-header > #nav #menus.has-webgl-glass > .nav-pill-glass {
+  display: none !important;
+}
+
+html:not(.solid-bg) #page-header.nav-morph-ready > #nav:not(.nav-pill-hidden) #menus > .nav-pill-glass {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  clip-path: inset(0 round 23px);
+  --glass-blur: 0px;
+  --glass-saturate: 155%;
+  --glass-refract-thickness: 18;
+  --glass-refract-ior: 1.55;
+  --glass-refract-scale: 36;
+  --glass-chroma-strength: 1.3;
+  --glass-spec-strength: 0.72;
+  background: var(--nav-glass-tint, transparent) linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.01) 52%, rgba(255, 255, 255, 0.06) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.52),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: var(--glass-backdrop, blur(1px) saturate(155%));
+  backdrop-filter: var(--glass-backdrop, blur(1px) saturate(155%));
+}
+
+html:not(.solid-bg)[data-theme='dark'] #page-header.nav-morph-ready > #nav:not(.nav-pill-hidden) #menus > .nav-pill-glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(10, 12, 16, 0.10) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.12);
+}
+
+html:not(.solid-bg) #page-header.nav-morph-ready > #nav.nav-bar-active > .nav-bar-glass {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  --glass-blur: 2px;
+  --glass-saturate: 170%;
+  --glass-refract-thickness: 16;
+  --glass-refract-ior: 1.55;
+  --glass-refract-scale: 24;
+  --glass-chroma-strength: 0.9;
+  --glass-spec-strength: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.20) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.38),
+    0 8px 24px -10px rgba(15, 23, 42, 0.12);
+  -webkit-backdrop-filter: var(--glass-backdrop, blur(4px) saturate(170%));
+  backdrop-filter: var(--glass-backdrop, blur(4px) saturate(170%));
+}
+
+html:not(.solid-bg)[data-theme='dark'] #page-header.nav-morph-ready > #nav.nav-bar-active > .nav-bar-glass {
+  background: linear-gradient(180deg, rgba(22, 24, 30, 0.34) 0%, rgba(12, 14, 18, 0.20) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.12),
+    0 10px 28px -10px rgba(0, 0, 0, 0.38);
+}
+
+/* 顶部未停靠时文字为纯白高对比；停靠到全宽玻璃栏后平滑切换为日/夜主题色 */
+html:not(.solid-bg) #page-header.nav-morph-ready > #nav:not(.nav-docked) #menus a,
+html:not(.solid-bg) #page-header.nav-morph-ready > #nav:not(.nav-docked) #menus span.site-page,
+html:not(.solid-bg) #page-header.nav-morph-ready > #nav:not(.nav-docked) #menus button.site-page,
+html:not(.solid-bg) #page-header.nav-morph-ready > #nav:not(.nav-docked) #menus #toggle-menu {
+  color: rgba(255, 255, 255, 0.98);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.42), 0 0 1px rgba(0, 0, 0, 0.25);
+  transition: color 0.24s ease, text-shadow 0.24s ease;
+}
+
+html:not(.solid-bg) #page-header.nav-morph-ready > #nav.nav-docked #menus a,
+html:not(.solid-bg) #page-header.nav-morph-ready > #nav.nav-docked #menus span.site-page,
+html:not(.solid-bg) #page-header.nav-morph-ready > #nav.nav-docked #menus button.site-page,
+html:not(.solid-bg) #page-header.nav-morph-ready > #nav.nav-docked #menus #toggle-menu {
+  color: var(--font-color);
+  text-shadow: none;
+  transition: color 0.24s ease, text-shadow 0.24s ease;
+}
+
+html:not(.solid-bg)[data-theme='dark'] #page-header.nav-morph-ready > #nav.nav-docked #menus a,
+html:not(.solid-bg)[data-theme='dark'] #page-header.nav-morph-ready > #nav.nav-docked #menus span.site-page,
+html:not(.solid-bg)[data-theme='dark'] #page-header.nav-morph-ready > #nav.nav-docked #menus button.site-page,
+html:not(.solid-bg)[data-theme='dark'] #page-header.nav-morph-ready > #nav.nav-docked #menus #toggle-menu,
+html:not(.solid-bg)[data-theme='dark'] #page-header.nav-morph-ready > #nav.nav-docked .nav-home-title {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* 首页大标题平滑飞入左上角时的层级与锚点设置 */
+html:not(.solid-bg) #page-header.full_page.nav-morph-ready #site-info {
+  z-index: 95;
+  text-align: center;
+  pointer-events: none;
+}
+
+html:not(.solid-bg) #page-header.full_page.nav-morph-ready #site-title {
+  display: inline-block;
+  transform-origin: left center;
+  will-change: transform, opacity;
+  pointer-events: auto;
+}
+
+html:not(.solid-bg) #page-header.full_page.nav-morph-ready #site-subtitle {
+  will-change: transform, opacity;
+}
+
+/* 有背景模式下用液态玻璃水滴透镜替代原有平直下划线（桌面端悬停 + 移动端触控左右滑动） */
+html:not(.solid-bg) #nav #menus {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html:not(.solid-bg) #nav #menus .site-page:not(.child)::after {
+  display: none;
+}
+
+/* ===== 悬停/触控滑动液态玻璃按钮（位于文字下层 z-index: 1，文字永远 100% 锐利不糊，玻璃层 0px 模糊全透明折射） ===== */
+html:not(.solid-bg) #nav #menus > .nav-hover-lens {
+  display: block;
+  position: absolute;
+  top: 5px;
+  left: 0;
+  z-index: 1;
+  height: 36px;
+  border-radius: 18px;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform, width, opacity;
+  transition: opacity 0.18s ease;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.26) 0%,
+      rgba(255, 255, 255, 0.04) 36%,
+      rgba(255, 255, 255, 0.00) 68%,
+      rgba(255, 255, 255, 0.09) 100%
+    ),
+    radial-gradient(
+      65% 55% at var(--lens-glint-x, 50%) 0%,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0.00) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.24),
+    0 4px 14px -3px rgba(0, 0, 0, 0.32),
+    0 1px 2px rgba(0, 0, 0, 0.18);
+  -webkit-backdrop-filter: var(--glass-backdrop, saturate(155%) contrast(1.06));
+  backdrop-filter: var(--glass-backdrop, saturate(155%) contrast(1.06));
+}
+
+html:not(.solid-bg) #nav #menus > .nav-hover-lens.is-visible {
+  opacity: 1;
+}
+
+html:not(.solid-bg) #nav.nav-docked #menus > .nav-hover-lens {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.38) 0%,
+      rgba(255, 255, 255, 0.06) 38%,
+      rgba(255, 255, 255, 0.00) 72%,
+      rgba(255, 255, 255, 0.14) 100%
+    ),
+    radial-gradient(
+      65% 55% at var(--lens-glint-x, 50%) 0%,
+      rgba(255, 255, 255, 0.34) 0%,
+      rgba(255, 255, 255, 0.00) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.90),
+    inset 0 -1px 0.5px rgba(15, 23, 42, 0.08),
+    0 3px 10px -3px rgba(15, 23, 42, 0.16),
+    0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+html:not(.solid-bg)[data-theme='dark'] #nav.nav-docked #menus > .nav-hover-lens {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.18) 0%,
+      rgba(255, 255, 255, 0.02) 38%,
+      rgba(255, 255, 255, 0.00) 72%,
+      rgba(255, 255, 255, 0.07) 100%
+    ),
+    radial-gradient(
+      65% 55% at var(--lens-glint-x, 50%) 0%,
+      rgba(255, 255, 255, 0.20) 0%,
+      rgba(255, 255, 255, 0.00) 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.14),
+    0 4px 12px -3px rgba(0, 0, 0, 0.44);
+}
+
+/* 静态回退状态（移动端 / 减弱动态效果 / 首屏 JS 初始化前） */
+html:not(.solid-bg) #page-header:not(.nav-morph-ready):not(.nav-fixed):not(.not-top-img) > #nav {
+  top: 14px;
+  height: auto;
+  padding: 0 16px;
+  justify-content: center;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  pointer-events: none;
+}
+
+html:not(.solid-bg) #page-header:not(.nav-morph-ready):not(.nav-fixed):not(.not-top-img) > #nav #blog-info {
+  display: none;
+}
+
+html:not(.solid-bg) #page-header:not(.nav-morph-ready):not(.nav-fixed):not(.not-top-img) > #nav #menus {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 23px;
+  pointer-events: auto;
+  box-shadow:
+    0 12px 32px -10px rgba(0, 0, 0, 0.30),
+    0 2px 10px -2px rgba(0, 0, 0, 0.16);
+}
+
+html:not(.solid-bg) #page-header:not(.nav-morph-ready):not(.nav-fixed):not(.not-top-img) > #nav #menus > .nav-pill-glass {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  clip-path: inset(0 round 23px);
+  --glass-blur: 0px;
+  --glass-saturate: 155%;
+  --glass-refract-thickness: 18;
+  --glass-refract-ior: 1.55;
+  --glass-refract-scale: 36;
+  --glass-chroma-strength: 1.3;
+  --glass-spec-strength: 1.0;
+  background: var(--nav-glass-tint, transparent) linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 55%, rgba(255, 255, 255, 0.06) 100%);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.68),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.28);
+  -webkit-backdrop-filter: var(--glass-backdrop, blur(2px) saturate(160%));
+  backdrop-filter: var(--glass-backdrop, blur(2px) saturate(160%));
+}
+
+html:not(.solid-bg)[data-theme='dark'] #page-header:not(.nav-morph-ready):not(.nav-fixed):not(.not-top-img) > #nav #menus > .nav-pill-glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(10, 12, 16, 0.12) 100%);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.18);
+}
+
+html:not(.solid-bg) #page-header:not(.nav-morph-ready):not(.nav-fixed):not(.not-top-img) > #nav #menus a,
+html:not(.solid-bg) #page-header:not(.nav-morph-ready):not(.nav-fixed):not(.not-top-img) > #nav #menus span.site-page,
+html:not(.solid-bg) #page-header:not(.nav-morph-ready):not(.nav-fixed):not(.not-top-img) > #nav #menus button.site-page,
+html:not(.solid-bg) #page-header:not(.nav-morph-ready):not(.nav-fixed):not(.not-top-img) > #nav #menus #toggle-menu {
+  color: rgba(255, 255, 255, 0.98);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.42), 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+/* 外圈高光描边始终保持柔和纯粹白色（绝不染色、不生硬像泡泡线） */
+@supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+  html:not(.solid-bg) .nav-pill-glass.liquid-glass:not([data-shader-glass="1"])::after {
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.68) 0%,
+      rgba(255, 255, 255, 0.20) 28%,
+      rgba(255, 255, 255, 0.08) 50%,
+      rgba(255, 255, 255, 0.18) 72%,
+      rgba(255, 255, 255, 0.52) 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  html:not(.solid-bg) #page-header.nav-morph-ready > #nav {
+    padding: 0 12px 0 16px;
+  }
+
+  html:not(.solid-bg) #page-header.nav-morph-ready > #nav #menus {
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 22px;
+  }
+
+  html:not(.solid-bg) #page-header.nav-morph-ready > #nav:not(.nav-pill-hidden) #menus > .nav-pill-glass {
+    clip-path: inset(0 round 22px);
+  }
+
+  html:not(.solid-bg) #nav #menus > .nav-hover-lens {
+    top: 4px;
+    height: 36px;
+    border-radius: 18px;
+  }
+
+  html:not(.solid-bg) #page-header:not(.nav-morph-ready):not(.nav-fixed):not(.not-top-img) > #nav {
+    top: 12px;
+  }
+
+  html:not(.solid-bg) #page-header:not(.nav-morph-ready):not(.nav-fixed):not(.not-top-img) > #nav #menus {
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 22px;
+  }
+
+  html:not(.solid-bg) #page-header:not(.nav-morph-ready):not(.nav-fixed):not(.not-top-img) > #nav #menus > .nav-pill-glass {
+    clip-path: inset(0 round 22px);
+  }
+}
+
+/* 状态二回退（移动端 / not-top-img / 减弱动态效果）：全宽液态玻璃吸顶导航 */
+html:not(.solid-bg) #page-header:not(.nav-morph-ready).nav-fixed > #nav,
+html:not(.solid-bg) #page-header.not-top-img > #nav {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html:not(.solid-bg) #page-header:not(.nav-morph-ready).nav-fixed > #nav > .nav-bar-glass,
+html:not(.solid-bg) #page-header.not-top-img > #nav > .nav-bar-glass {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  --glass-blur: 2px;
+  --glass-saturate: 170%;
+  --glass-refract-thickness: 16;
+  --glass-refract-ior: 1.55;
+  --glass-refract-scale: 24;
+  --glass-chroma-strength: 0.9;
+  --glass-spec-strength: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.20) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.38),
+    0 8px 24px -10px rgba(15, 23, 42, 0.12);
+  -webkit-backdrop-filter: var(--glass-backdrop, blur(4px) saturate(170%));
+  backdrop-filter: var(--glass-backdrop, blur(4px) saturate(170%));
+}
+
+html:not(.solid-bg)[data-theme='dark'] #page-header:not(.nav-morph-ready).nav-fixed > #nav > .nav-bar-glass,
+html:not(.solid-bg)[data-theme='dark'] #page-header.not-top-img > #nav > .nav-bar-glass {
+  background: linear-gradient(180deg, rgba(22, 24, 30, 0.34) 0%, rgba(12, 14, 18, 0.20) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.12),
+    0 10px 28px -10px rgba(0, 0, 0, 0.38);
+}
+
+.nav-bar-glass.liquid-glass::after {
+  content: none;
+}
+
+/* 静态对角与唇边高光通过 JS 按 shader 公式绘制到 ::after，不截获点击。 */
+.liquid-glass {
+  position: relative;
+}
+
+#recent-posts .home-announcement {
+  overflow: hidden;
+}
+
+.liquid-glass::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  content: '';
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: var(--glass-spec-image, none);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* 非 Chromium 浏览器或长篇阅读卡片的静态对角高光回退 */
+@supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+  .liquid-glass:not([data-shader-glass="1"])::after {
+    padding: 1.5px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 250, 240, 0.65) 0%,
+      rgba(255, 250, 240, 0.12) 28%,
+      rgba(255, 250, 240, 0.04) 50%,
+      rgba(255, 250, 240, 0.10) 72%,
+      rgba(255, 250, 240, 0.42) 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+}
+
+/* 顶部大图上的导航维持原有样式，滚动固定后再显示玻璃。 */
+#page-header:not(.nav-fixed):not(.not-top-img) #nav::after {
+  content: none;
+}
+
+/* Edge uses native blur without adding a blue tint to the background image. */
+html.native-glass:not(.solid-bg) #page-header > #nav #menus > .nav-pill-glass {
+  --glass-backdrop: blur(9px) saturate(145%);
+  --nav-glass-tint: transparent;
+}
+
+/* Keep the floating white menu translucent when backdrop blur is unavailable. */
+#nav #menus > .nav-pill-glass {
+  --glass-solid: rgba(0, 0, 0, 0.20);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-glass,
+  html:not(.solid-bg) #page-header:not(.nav-fixed):not(.not-top-img) > #nav #menus > .nav-pill-glass,
+  html:not(.solid-bg) #page-header.nav-fixed > #nav > .nav-bar-glass,
+  html:not(.solid-bg) #page-header.not-top-img > #nav > .nav-bar-glass {
+    background: var(--glass-solid) !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass,
+  html:not(.solid-bg) #page-header:not(.nav-fixed):not(.not-top-img) > #nav #menus > .nav-pill-glass,
+  html:not(.solid-bg) #page-header.nav-fixed > #nav > .nav-bar-glass,
+  html:not(.solid-bg) #page-header.not-top-img > #nav > .nav-bar-glass {
+    background: var(--glass-solid) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* 公告作为首页的独立卡片，内容仍读取主题设置。 */
+#recent-posts .home-announcement {
+  display: flex;
+  align-items: center;
+  min-height: 96px;
+  margin-bottom: 20px;
+  padding: 1.2rem 2rem;
+  border-radius: var(--glass-radius);
+  color: var(--font-color);
+  font-size: 1.05em;
+  line-height: 1.6;
+}
+
+.home-announcement-message {
+  min-width: 0;
+}
+
+.home-announcement-label {
+  font-size: 1.2em;
+  font-weight: 700;
+}
+
+.home-announcement-content {
+  display: inline;
+  font-size: 1.2em;
+  font-weight: 400;
+  font-style: italic;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --glass-blur: 18px;
+    --glass-radius: 16px;
+  }
+
+  #recent-posts .home-announcement {
+    min-height: 84px;
+    padding: 1rem 1.25rem;
+  }
+}
+
+/* 首页文章卡片与文章页主标题加粗 */
+#recent-posts .recent-post-item > .recent-post-info > .article-title,
+#post-info .post-title {
+  font-weight: 700;
+}
+
+/* 日间模式下加深首页文章卡片的日期/分类元信息颜色，与半透明磨砂底色拉开对比度 */
+:root {
+  --card-meta: rgba(31, 35, 41, 0.78);
+}
+
+[data-theme='dark'] {
+  --card-meta: rgba(235, 235, 245, 0.72);
+}
+
+/* 文章目录：文字使用实色，避免与半透明玻璃中的背景混在一起。 */
+#aside-content #card-toc {
+  --toc-link-color: #4a4a4a;
+  --toc-title-color: #2b2b2b;
+  --toc-hover-color: #1b1b1b;
+  --toc-hover-bg: rgba(0, 0, 0, 0.06);
+  --toc-active-text: #1b1b1b;
+  --toc-active-bg: rgba(0, 0, 0, 0.1);
+  --toc-guide-color: rgba(0, 0, 0, 0.18);
+  color: var(--toc-title-color);
+}
+
+[data-theme='dark'] #aside-content #card-toc {
+  --toc-link-color: #eef4fb;
+  --toc-title-color: #f8fafc;
+  --toc-hover-color: #ffffff;
+  --toc-hover-bg: rgba(255, 255, 255, 0.14);
+  --toc-active-bg: rgba(255, 255, 255, 0.2);
+  --toc-active-text: #ffffff;
+  --toc-guide-color: rgba(238, 244, 251, 0.35);
+}
+
+/* 只有当前所在章节加粗，其他条目保持常规字重。 */
+#aside-content #card-toc .toc-content .toc-link {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+/* 编号固定宽度、右对齐，让所有条目的文字左边缘落在同一条竖线上。 */
+#aside-content #card-toc .toc-content .toc-number {
+  display: inline-block;
+  min-width: 1.6em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#aside-content #card-toc .toc-content .toc-text {
+  margin-left: 0.45em;
+}
+
+#aside-content #card-toc .toc-content .toc-link:not(.active):hover,
+#aside-content #card-toc .toc-content .toc-link:not(.active):focus-visible {
+  color: var(--toc-hover-color);
+  background: var(--toc-hover-bg);
+}
+
+#aside-content #card-toc .toc-content .toc-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+#aside-content #card-toc .toc-content .toc-link.active,
+#aside-content #card-toc .toc-content .toc-link.active:hover,
+#aside-content #card-toc .toc-content .toc-link.active:focus-visible {
+  background: var(--toc-active-bg);
+  color: var(--toc-active-text);
+  font-weight: 700;
+}
+
+#aside-content #card-toc .toc-content > .toc > .toc-item > .toc-child {
+  border-left-color: var(--toc-guide-color);
+}
+
+/* 置顶图标改成正放的中性灰小图钉，与整站黑白灰一致。
+   选择器必须和主题原来的 `#recent-posts .recent-post-item > .recent-post-info > .article-title .sticky` 同权重。 */
+#recent-posts .recent-post-item > .recent-post-info > .article-title .sticky {
+  margin-right: 7px;
+  color: var(--font-color);
+  font-size: 0.72em;
+  font-weight: 900;
+  opacity: 0.55;
+  transform: none;
+  vertical-align: 0.12em;
+}
+
+/* 首页专栏与专栏阅读目录 */
+#aside-content .card-series-all {
+  float: right;
+  color: var(--font-color);
+}
+
+#aside-content .series-card-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.5rem;
+  border-radius: 0.4rem;
+  color: var(--font-color);
+  transition: background 0.2s, color 0.2s;
+}
+
+#aside-content .series-card-item:hover,
+#aside-content .series-card-item:focus-visible {
+  background: var(--text-bg-hover);
+  color: var(--white);
+}
+
+#aside-content .series-card-name {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+#aside-content .series-card-count {
+  flex-shrink: 0;
+  font-size: 0.85em;
+}
+
+/* 专栏链接与正文使用同一文字颜色 */
+#article-container.series-content a {
+  color: var(--font-color);
+}
+
+/* 音乐页：多歌单封面网格 + 当前歌单播放器。 */
+.music-playlists-section[hidden],
+.music-detail-section[hidden] {
+  display: none !important;
+}
+
+.music-playlists-section {
+  margin-bottom: 0;
+}
+
+.music-playlists-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.music-playlists-count {
+  color: var(--font-color);
+  opacity: 0.56;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.music-playlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 1.25rem 1rem;
+}
+
+.music-playlist-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  cursor: pointer;
+  outline: none;
+}
+
+.music-playlist-cover-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 12px;
+  background: rgba(128, 128, 128, 0.16);
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.28);
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+}
+
+.music-playlist-card:hover .music-playlist-cover-wrap,
+.music-playlist-card:focus-visible .music-playlist-cover-wrap {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.36);
+}
+
+.music-playlist-card.is-selected .music-playlist-cover-wrap {
+  box-shadow:
+    0 0 0 2px var(--font-color),
+    0 10px 24px -10px rgba(0, 0, 0, 0.34);
+}
+
+.music-playlist-cover-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--font-color);
+  opacity: 0.35;
+  font-size: 2.6rem;
+}
+
+.music-playlist-cover-wrap img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0 !important;
+  object-fit: cover;
+  transition: transform 0.32s ease, filter 0.24s ease;
+}
+
+.music-playlist-card:hover .music-playlist-cover-wrap img,
+.music-playlist-card:focus-visible .music-playlist-cover-wrap img,
+.music-playlist-card.is-playing .music-playlist-cover-wrap img {
+  transform: scale(1.04);
+  filter: brightness(0.76);
+}
+
+.music-playlist-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: #1c1f24;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+  cursor: pointer;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.88);
+  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.music-playlist-play svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.music-playlist-card:hover .music-playlist-play,
+.music-playlist-card:focus-visible .music-playlist-play,
+.music-playlist-card.is-playing .music-playlist-play {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.music-playlist-play:hover {
+  background: #fff;
+  transform: translate(-50%, -50%) scale(1.07);
+}
+
+.music-playlist-card-name {
+  margin-top: 0.62rem;
+  color: var(--font-color);
+  font-size: 0.94rem;
+  font-weight: 550;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.music-playlist-card-meta {
+  margin-top: 0.2rem;
+  color: var(--font-color);
+  opacity: 0.56;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.music-detail-section {
+  padding-top: 0;
+  border-top: none;
+}
+
+.music-detail-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.16);
+}
+
+[data-theme='dark'] .music-detail-topbar {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.music-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.36rem 0.78rem;
+  border: 1px solid rgba(128, 128, 128, 0.22);
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.08);
+  color: var(--font-color);
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.music-back-btn:hover {
+  background: rgba(128, 128, 128, 0.16);
+  border-color: rgba(128, 128, 128, 0.38);
+}
+
+[data-theme='dark'] .music-back-btn {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+[data-theme='dark'] .music-back-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.music-detail-hero {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.music-detail-cover {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: rgba(128, 128, 128, 0.16);
+  color: var(--font-color);
+  font-size: 2rem;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.30);
+}
+
+.music-detail-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0 !important;
+  object-fit: cover;
+}
+
+.music-detail-cover img[hidden] {
+  display: none !important;
+}
+
+.music-library-meta {
+  margin: 0.25rem 0 0 !important;
+  color: var(--font-color);
+  opacity: 0.58;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#article-container .music-library-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+#article-container .music-library h2,
+#article-container .music-library h3 {
+  margin: 0;
+  padding: 0;
+}
+
+#article-container .music-library h2::before,
+#article-container .music-library h3::before {
+  content: none;
+}
+
+#article-container .music-library p {
+  margin: 0.4rem 0;
+}
+
+.music-player-panel {
+  padding: 1.5rem;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 16px;
+  background: rgba(128, 128, 128, 0.1);
+}
+
+.music-now-playing {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.music-now-playing > div:last-child {
+  min-width: 0;
+}
+
+.music-cover {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  color: #6f6f6f;
+  background: rgba(128, 128, 128, 0.18);
+  font-size: 2rem;
+}
+
+.music-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.music-cover img[hidden] {
+  display: none !important;
+}
+
+.music-page-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.85em;
+}
+
+.music-page-buttons {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.music-page-controls button,
+.music-dock button {
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+  background: transparent;
+}
+
+.music-page-buttons button,
+.music-dock-controls button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+}
+
+.music-page-buttons button svg,
+.music-dock-controls button svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+/* 播放器滑块直接画成灰色，不依赖浏览器默认强调色。 */
+.music-page-controls input[type="range"],
+.music-dock input[type="range"] {
+  min-width: 0;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.38);
+  accent-color: #7a7a7a;
+  -webkit-appearance: none;
+  appearance: none;
+  outline: none;
+  cursor: pointer;
+}
+
+.music-page-controls input[type="range"]::-webkit-slider-thumb,
+.music-dock input[type="range"]::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: #7a7a7a;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.music-page-controls input[type="range"]::-moz-range-thumb,
+.music-dock input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: #7a7a7a;
+}
+
+.music-page-controls input[type="range"]::-moz-range-track,
+.music-dock input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.38);
+}
+
+[data-theme='dark'] .music-page-controls input[type="range"],
+[data-theme='dark'] .music-dock input[type="range"] {
+  background: rgba(255, 255, 255, 0.24);
+  accent-color: #cfcfcf;
+}
+
+[data-theme='dark'] .music-page-controls input[type="range"]::-webkit-slider-thumb,
+[data-theme='dark'] .music-dock input[type="range"]::-webkit-slider-thumb {
+  background: #cfcfcf;
+}
+
+[data-theme='dark'] .music-page-controls input[type="range"]::-moz-range-thumb,
+[data-theme='dark'] .music-dock input[type="range"]::-moz-range-thumb {
+  background: #cfcfcf;
+}
+
+[data-theme='dark'] .music-page-controls input[type="range"]::-moz-range-track,
+[data-theme='dark'] .music-dock input[type="range"]::-moz-range-track {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.music-page-controls [data-music-seek] {
+  flex: 1;
+}
+
+.music-page-volume {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.music-page-volume input {
+  width: 65px;
+}
+
+.music-lyrics {
+  margin-top: 1.1rem;
+}
+
+.music-lyrics-view {
+  height: 20rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 7.5rem 0.25rem;
+  scroll-behavior: smooth;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent);
+}
+
+#article-container .music-lyric-line {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0.42rem 0.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--font-color);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  text-align: center;
+  opacity: 0.38;
+  cursor: pointer;
+}
+
+#article-container .music-lyric-line.is-past {
+  opacity: 0.62;
+}
+
+#article-container .music-lyric-line.is-active {
+  color: var(--text-highlight-color);
+  font-size: 1.22rem;
+  font-weight: 700;
+  opacity: 1;
+}
+
+/* 在 PJAX 替换区域之外保留播放器，切换页面时继续播放。 */
+.music-dock {
+  position: fixed;
+  z-index: 90;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(480px, calc(100vw - 32px));
+  color: #273847;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 18px;
+  background: rgba(244, 248, 252, 0.89);
+  box-shadow: 0 8px 28px rgba(24, 42, 56, 0.18);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  backdrop-filter: blur(18px) saturate(1.25);
+}
+
+[data-theme="dark"] .music-dock {
+  color: #ececec;
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(36, 36, 36, 0.9);
+}
+
+.music-dock-body {
+  padding: 12px;
+}
+
+.music-dock-header,
+.music-dock-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.music-dock-cover {
+  width: 44px;
+  height: 44px;
+  font-size: 1.35rem;
+}
+
+.music-dock-info {
+  min-width: 0;
+  flex: 1;
+  line-height: 1.4;
+}
+
+.music-dock-info a,
+.music-dock-info small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.music-dock-info a {
+  color: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.music-dock-info small {
+  opacity: 0.72;
+}
+
+.music-dock-playlist-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 140px;
+  padding: 4px 9px;
+  border: 1px solid rgba(128, 128, 128, 0.24) !important;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.09) !important;
+  color: inherit;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.music-dock-playlist-pill:hover,
+.music-dock.is-playlist-open .music-dock-playlist-pill {
+  background: rgba(128, 128, 128, 0.18) !important;
+  border-color: rgba(128, 128, 128, 0.42) !important;
+}
+
+[data-theme="dark"] .music-dock-playlist-pill {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+[data-theme="dark"] .music-dock-playlist-pill:hover,
+[data-theme="dark"] .music-dock.is-playlist-open .music-dock-playlist-pill {
+  background: rgba(255, 255, 255, 0.15) !important;
+}
+
+.music-dock-playlist-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-dock-caret {
+  opacity: 0.65;
+  font-size: 0.72rem;
+  transition: transform 0.2s ease;
+}
+
+.music-dock.is-playlist-open .music-dock-caret {
+  transform: rotate(180deg);
+}
+
+.music-dock-collapse {
+  align-self: flex-start;
+  font-size: 1.2rem;
+}
+
+.music-dock-lyric {
+  margin: 8px 2px 0;
+  min-height: 2.8em;
+  overflow: hidden;
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.music-dock-lyric[hidden] {
+  display: none !important;
+}
+
+.music-dock-lyric span,
+.music-dock-lyric small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.music-dock-lyric span.is-upcoming,
+.music-dock-lyric small {
+  font-weight: 400;
+  opacity: 0.55;
+  font-size: 0.82rem;
+}
+
+.music-dock-controls {
+  margin-top: 8px;
+}
+
+.music-dock-play {
+  color: var(--text-highlight-color) !important;
+}
+
+.music-dock-volume {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+  font-size: 0.8rem;
+}
+
+.music-dock-volume input {
+  width: 68px;
+}
+
+.music-dock-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.music-dock input[type="range"] {
+  min-width: 0;
+}
+
+.music-dock-progress input {
+  flex: 1;
+}
+
+.music-dock-list {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+}
+
+.music-dock-list svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.music-dock.is-playlist-open .music-dock-list {
+  color: var(--text-highlight-color);
+}
+
+.music-dock-playlist {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: calc(100% + 8px);
+  left: 0;
+  max-height: min(320px, 48vh);
+  overflow: auto;
+  padding: 6px;
+  color: #273847;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 16px;
+  background: rgba(244, 248, 252, 0.96);
+  box-shadow: 0 8px 28px rgba(24, 42, 56, 0.18);
+}
+
+[data-theme="dark"] .music-dock-playlist {
+  color: #ececec;
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(36, 36, 36, 0.96);
+}
+
+.music-dock-playlists {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 2px 8px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.16);
+  scrollbar-width: thin;
+}
+
+.music-dock-playlists[hidden] {
+  display: none !important;
+}
+
+[data-theme="dark"] .music-dock-playlists {
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.music-dock-playlist .music-dock-pl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  width: auto;
+  max-width: 180px;
+  padding: 4px 9px 4px 5px;
+  border: 1px solid rgba(128, 128, 128, 0.18);
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.06);
+  font-size: 0.78rem;
+  line-height: 1.3;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.music-dock-playlist .music-dock-pl-chip:hover {
+  background: rgba(128, 128, 128, 0.14);
+}
+
+.music-dock-playlist .music-dock-pl-chip.is-active {
+  border-color: rgba(128, 128, 128, 0.45);
+  background: rgba(128, 128, 128, 0.20);
+  color: var(--text-highlight-color);
+  font-weight: 600;
+}
+
+[data-theme="dark"] .music-dock-playlist .music-dock-pl-chip {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .music-dock-playlist .music-dock-pl-chip.is-active {
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.music-dock-pl-thumb {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: rgba(128, 128, 128, 0.18);
+  font-size: 0.65rem;
+}
+
+.music-dock-pl-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.music-dock-pl-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 1 !important;
+}
+
+.music-dock-pl-count {
+  font-size: 0.72rem;
+  opacity: 0.58;
+  font-variant-numeric: tabular-nums;
+}
+
+.music-dock-playlist ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.music-dock-playlist button {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.45rem 0.55rem;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.music-dock-playlist button span {
+  color: inherit;
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.music-dock-playlist button strong {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.music-dock-playlist button small {
+  min-width: 0;
+  max-width: 42%;
+  overflow: hidden;
+  opacity: 0.65;
+  white-space: nowrap;
+}
+
+.music-dock-playlist button.is-current {
+  color: var(--text-highlight-color);
+  background: rgba(128, 128, 128, 0.18);
+}
+
+.music-dock-playlist button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.music-dock-status {
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+.music-dock-status:not(:empty) {
+  margin-top: 6px;
+}
+
+/* 折叠后的圆形按钮：图标跟随主题黑白，不再用蓝色。 */
+.music-dock-launcher {
+  display: none;
+  width: 48px;
+  height: 48px;
+  color: inherit !important;
+}
+
+.music-dock-launcher svg {
+  display: block;
+  width: 32px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.music-dock.is-collapsed {
+  width: 50px;
+  border-radius: 50%;
+}
+
+.music-dock.is-collapsed .music-dock-launcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.music-dock.is-collapsed .music-dock-body {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .music-page-controls {
+    flex-wrap: wrap;
+  }
+
+  .music-page-volume {
+    flex: 1 0 100%;
+  }
+
+  .music-page-volume input {
+    flex: 1;
+    width: auto;
+    max-width: 9rem;
+  }
+
+  .music-lyrics-view {
+    height: min(13.5rem, 36vh);
+    padding: 4.2rem 0.15rem;
+  }
+
+  #article-container .music-lyric-line {
+    padding: 0.48rem 0.35rem;
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+
+  #article-container .music-lyric-line.is-active {
+    font-size: 1.08rem;
+  }
+
+  .music-dock:not(.is-collapsed) {
+    left: max(10px, env(safe-area-inset-left));
+    width: calc(100vw - max(10px, env(safe-area-inset-left)) - 62px - env(safe-area-inset-right, 0px));
+  }
+
+  .music-dock-controls {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .music-dock-volume {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .music-dock-volume input {
+    width: auto;
+    min-width: 3rem;
+    max-width: 5.5rem;
+    flex: 1 1 3rem;
+  }
+
+  .music-dock-lyric span,
+  .music-dock-lyric small {
+    display: -webkit-box;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  html.music-dock-open #body-wrap {
+    padding-bottom: var(--music-dock-lift, 11rem);
+  }
+}
+
+.music-status {
+  font-size: 0.9em;
+}
+
+#article-container .music-tracks {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.music-tracks li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 0.6rem;
+  border-radius: 8px;
+  transition: background-color 0.18s ease;
+}
+
+.music-tracks li:hover,
+.music-tracks li:focus-within {
+  background: rgba(128, 128, 128, 0.12);
+}
+
+.music-tracks li.is-current {
+  background: rgba(128, 128, 128, 0.16);
+}
+
+.music-track-info {
+  flex: 1;
+  min-width: 0;
+  color: var(--font-color);
+  text-align: left;
+}
+
+.music-track-info span,
+.music-track-info small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.music-track-info small {
+  opacity: 0.75;
+}
+
+/* 一行显示；只有鼠标悬停在该行、且文字确实溢出时，才单向从左滚到右。 */
+.music-track-text {
+  display: inline-block;
+  width: max-content;
+  max-width: none;
+  will-change: transform;
+}
+
+.music-tracks li:hover .is-scrolling > .music-track-text,
+.music-tracks li:focus-within .is-scrolling > .music-track-text {
+  animation: music-track-marquee var(--music-marquee-duration, 8s) linear infinite;
+}
+
+.music-dock-playlist button:hover .is-scrolling > .music-track-text {
+  animation: music-track-marquee var(--music-marquee-duration, 8s) linear infinite;
+}
+
+@keyframes music-track-marquee {
+  0%, 5% {
+    transform: translateX(0);
+  }
+  95%, 100% {
+    transform: translateX(var(--music-marquee-shift, 0));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-tracks li:hover .is-scrolling > .music-track-text,
+  .music-dock-playlist button:hover .is-scrolling > .music-track-text {
+    animation: none;
+  }
+}
+
+/* 悬停时浮出的完整曲目信息，固定定位避免被容器裁掉。 */
+.music-track-tip {
+  position: fixed;
+  z-index: 60;
+  max-width: min(22rem, 80vw);
+  padding: 0.45rem 0.62rem;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 10px;
+  background: rgba(128, 128, 128, 0.2);
+  color: var(--font-color);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  box-shadow: 0 10px 26px rgba(64, 64, 64, 0.16);
+  backdrop-filter: blur(12px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.music-track-tip.is-open {
+  opacity: 1;
+}
+
+.music-track-tip strong {
+  display: block;
+  font-weight: 650;
+}
+
+.music-track-tip small {
+  display: block;
+  opacity: 0.72;
+}
+
+@media (max-width: 600px) {
+  .music-playlist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 0.75rem;
+  }
+  .music-dock-playlist-pill {
+    max-width: 108px;
+  }
+  #article-container .music-library-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+  .music-tracks li {
+    gap: 0.6rem;
+  }
+  .music-player-panel {
+    padding: 1rem;
+  }
+  .music-now-playing {
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .music-now-playing .music-cover {
+    width: 50px;
+    height: 50px;
+  }
+  #article-container .music-now-playing h3 {
+    font-size: 1rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .music-page-controls {
+    flex-wrap: wrap;
+  }
+  .music-page-volume {
+    width: 100%;
+  }
+}
+
+#article-container .series-reading-list li {
+  padding: 0.5rem 0;
+}
+
+#article-container .series-reading-list time {
+  display: block;
+  color: var(--font-color);
+  opacity: 0.65;
+  font-size: 0.85em;
+}
+
+#recent-posts.series-directory .series-directory-item {
+  display: block;
+  color: var(--font-color);
+}
+
+#recent-posts.series-directory .recent-post-item > .recent-post-info > .series-directory-name,
+#recent-posts.series-directory .recent-post-item > .recent-post-info > .series-directory-count {
+  color: var(--font-color);
+}
+
+/* 评论区以留白衔接正文，不显示装饰分隔线 */
+#post-comment {
+  margin-top: 40px;
+}
+
+.giscus-load-message {
+  padding: 0.75rem 0;
+  color: var(--font-color);
+  font-size: 0.9rem;
+}
+
+.giscus-load-message button {
+  margin-left: 0.6rem;
+  padding: 0.2rem 0.7rem;
+  border: 0;
+  border-radius: 0.35rem;
+  color: #fff;
+  background: #4a4a4a;
+  cursor: pointer;
+}
+
+/* 无图的推荐卡片：在文章底色上叠一层中性灰，文字沿用正文颜色。 */
+.relatedPosts .pagination-related.no-cover {
+  background: rgba(128, 128, 128, 0.12);
+}
+
+.relatedPosts .pagination-related.no-cover .info .info-item-1,
+.relatedPosts .pagination-related.no-cover .info .info-item-2 {
+  color: var(--font-color);
+}
+
+/* GitHub Alerts（> [!NOTE/TIP/IMPORTANT/WARNING/CAUTION]）：与普通引用块保持一致的方角纯竖线与中性浅底，仅在竖线和标题保留克制的语义色。 */
+#article-container .markdown-alert {
+  margin: 0 0 20px;
+  padding: 10px 15px;
+  border-left: 4px solid rgba(0, 0, 0, 0.18);
+  border-radius: 0;
+  background: rgba(0, 0, 0, 0.03);
+  color: var(--font-color);
+}
+
+[data-theme='dark'] #article-container .markdown-alert {
+  border-left-color: rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+#article-container .markdown-alert > p {
+  margin: 0.35rem 0;
+}
+
+#article-container .markdown-alert > p:empty {
+  display: none;
+}
+
+#article-container .markdown-alert > :last-child {
+  margin-bottom: 0;
+}
+
+#article-container .markdown-alert .markdown-alert-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.45rem;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+#article-container .markdown-alert .markdown-alert-title svg {
+  width: 1em;
+  height: 1em;
+  flex: 0 0 auto;
+  color: currentColor;
+}
+
+#article-container .markdown-alert .markdown-alert-title svg path {
+  fill: currentColor;
+}
+
+#article-container .markdown-alert .markdown-alert-title img {
+  filter: invert(0);
+}
+
+#article-container .markdown-alert-note {
+  border-left-color: #0969da;
+}
+
+#article-container .markdown-alert-note .markdown-alert-title {
+  color: #0969da;
+}
+
+#article-container .markdown-alert-tip {
+  border-left-color: #1a7f37;
+}
+
+#article-container .markdown-alert-tip .markdown-alert-title {
+  color: #1a7f37;
+}
+
+#article-container .markdown-alert-important {
+  border-left-color: #8250df;
+}
+
+#article-container .markdown-alert-important .markdown-alert-title {
+  color: #8250df;
+}
+
+#article-container .markdown-alert-warning {
+  border-left-color: #9a6700;
+}
+
+#article-container .markdown-alert-warning .markdown-alert-title {
+  color: #9a6700;
+}
+
+#article-container .markdown-alert-caution {
+  border-left-color: #cf222e;
+}
+
+#article-container .markdown-alert-caution .markdown-alert-title {
+  color: #cf222e;
+}
+
+[data-theme='dark'] #article-container .markdown-alert-note {
+  border-left-color: #4493f8;
+}
+
+[data-theme='dark'] #article-container .markdown-alert-note .markdown-alert-title {
+  color: #4493f8;
+}
+
+[data-theme='dark'] #article-container .markdown-alert-tip {
+  border-left-color: #3fb950;
+}
+
+[data-theme='dark'] #article-container .markdown-alert-tip .markdown-alert-title {
+  color: #3fb950;
+}
+
+[data-theme='dark'] #article-container .markdown-alert-important {
+  border-left-color: #ab7df8;
+}
+
+[data-theme='dark'] #article-container .markdown-alert-important .markdown-alert-title {
+  color: #ab7df8;
+}
+
+[data-theme='dark'] #article-container .markdown-alert-warning {
+  border-left-color: #d29922;
+}
+
+[data-theme='dark'] #article-container .markdown-alert-warning .markdown-alert-title {
+  color: #d29922;
+}
+
+[data-theme='dark'] #article-container .markdown-alert-caution {
+  border-left-color: #f85149;
+}
+
+[data-theme='dark'] #article-container .markdown-alert-caution .markdown-alert-title {
+  color: #f85149;
+}
+
+[data-theme='dark'] #article-container .markdown-alert .markdown-alert-title img {
+  filter: invert(1);
+}
+
+#article-container {
+  /* font-family: "LXGW WenKai", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; */
+  color: var(--font-color);
+  line-height: 1.8;
+}
+
+#article-container p,
+#article-container li,
+#article-container blockquote,
+#article-container td,
+#article-container th {
+  color: var(--font-color);
+}
+
+#article-container h1,
+#article-container h2,
+#article-container h3,
+#article-container h4,
+#article-container h5,
+#article-container h6 {
+  /* color: var(--font-color); */
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+#article-container h1 {
+  font-size: 1.75rem;
+}
+
+#article-container h2 {
+  font-size: 1.5rem;
+}
+
+#article-container h3 {
+  font-size: 1.25rem;
+}
+
+#article-container h4 {
+  font-size: 1.125rem;
+}
+
+#article-container h5 {
+  font-size: 1rem;
+}
+
+#article-container h6 {
+  font-size: 0.9375rem;
+}
+
+/* 设置链接颜色，注释掉，为了保持默认颜色 */
+/* #article-container a {
+  color: var(--theme-color);
+} */
+
+/* 设置行内代码颜色 */
+
+/* #article-container p code,
+#article-container li code,
+#article-container td code,
+#article-container th code,
+#article-container blockquote code {
+  font-family: "JetBrains Mono", "Victor Mono", "Fira Code", monospace;
+  color: #63f6cf;
+  background: rgba(119, 120, 120, 0.155);
+  padding: 0.15em 0.35em;
+  border-radius: 4px;
+  font-size: 0.92em;
+} */
+
+/* 深色模式下的行内代码颜色 */
+/* [data-theme='dark'] #article-container p code,
+[data-theme='dark'] #article-container li code,
+[data-theme='dark'] #article-container td code,
+[data-theme='dark'] #article-container th code,
+[data-theme='dark'] #article-container blockquote code {
+  color: #ff9dbb;
+  background: rgba(255, 157, 187, 0.14);
+} */
+
+/* 平时不动画主栏宽度，避免滚动和悬停把整页重排进去。
+   只有双栏收成单栏时，主栏用 0.3s 从 74% 变到 100%，正文随宽度折行。 */
+.layout > div:first-child {
+  -webkit-transition: box-shadow 0.3s ease !important;
+  transition: box-shadow 0.3s ease !important;
+}
+
+@media screen and (min-width: 900px) {
+  html.aside-motion:not(.aside-hiding) .layout > div:first-child,
+  html.aside-glass-pause .layout > div:first-child {
+    -webkit-transition: none !important;
+    transition: none !important;
+  }
+
+  html.aside-motion .layout > .aside-content.aside-content {
+    display: block;
+  }
+
+  html.hide-aside.aside-motion:not(.aside-hiding) .layout > div:first-child {
+    width: 74%;
+  }
+
+  /* 侧栏本身不能做透明度或位移：祖先一旦分组，子卡片的 backdrop-filter 会失效，
+     白天只剩下一层白底。出现时磨砂先在，只让卡片里的文字浮现。 */
+  html.aside-showing .layout > .aside-content .card-widget > * {
+    animation: aside-ink-in 0.32s ease both;
+  }
+
+  html.aside-hiding .layout > div:first-child {
+    width: 100%;
+    flex-grow: 0;
+    flex-shrink: 0;
+    -webkit-transition: width 0.3s ease !important;
+    transition: width 0.3s ease !important;
+  }
+
+  html.aside-hiding .layout > .aside-content {
+    width: 0 !important;
+    min-width: 0;
+    flex-grow: 0;
+    flex-shrink: 0;
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-transition: width 0.3s ease, padding-left 0.3s ease, padding-right 0.3s ease;
+    transition: width 0.3s ease, padding-left 0.3s ease, padding-right 0.3s ease;
+  }
+
+  html.aside-hiding .layout > .aside-content > * {
+    width: var(--aside-freeze);
+    max-width: none;
+  }
+}
+
+@keyframes aside-ink-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media screen and (min-width: 900px) and (prefers-reduced-motion: reduce) {
+  html.aside-motion .layout > .aside-content.aside-content {
+    transition: none;
+  }
+}

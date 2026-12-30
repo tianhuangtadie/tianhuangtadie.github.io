@@ -1,0 +1,235 @@
+/* ============================================================
+   Site-level Optical & Typography Refinements for hexo-theme-liquid
+   Loaded via liquid.assets.css without touching theme source files.
+   ============================================================ */
+
+/* Light mode: crystal-clear liquid glass with rich optical refraction
+   while keeping reading surfaces effortlessly legible (WCAG AA+). */
+:root {
+  --glass-tint: rgba(255, 255, 255, 0.56);
+  --glass-reading-tint: rgba(255, 255, 255, 0.78);
+  --glass-blur: 16px;
+  --glass-saturate: 185%;
+  --glass-radius: 24px;
+  --glass-refract-thickness: 36;
+  --glass-refract-ior: 1.72;
+  --glass-refract-scale: 68;
+  --glass-chroma-strength: 0.42;
+  --glass-spec-strength: 0.82;
+  --glass-border: rgba(255, 255, 255, 0.55);
+  --glass-shadow: rgba(15, 28, 48, 0.14);
+  --glass-shadow-hover: rgba(15, 28, 48, 0.22);
+
+  --home-bg: rgba(255, 255, 255, 0.58);
+  --home-blur: 16px;
+  --home-saturate: 185%;
+  --post-bg: rgba(255, 255, 255, 0.78);
+  --archive-bg: rgba(255, 255, 255, 0.74);
+}
+
+/* Dark mode: smoked twilight obsidian glass */
+[data-theme='dark'] {
+  --glass-tint: rgba(18, 23, 33, 0.62);
+  --glass-reading-tint: rgba(18, 23, 33, 0.80);
+  --glass-blur: 16px;
+  --glass-saturate: 175%;
+  --glass-spec-strength: 0.82;
+  --glass-border: rgba(255, 255, 255, 0.22);
+  --glass-shadow: rgba(2, 6, 16, 0.38);
+  --glass-shadow-hover: rgba(2, 6, 16, 0.52);
+
+  --home-bg: rgba(18, 23, 33, 0.64);
+  --post-bg: rgba(18, 23, 33, 0.80);
+  --archive-bg: rgba(18, 23, 33, 0.78);
+}
+
+/* Hero typography polish for crisp contrast over sunrise mountain lake */
+#page-header #site-title {
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-shadow: 0 4px 22px rgba(10, 20, 36, 0.42);
+}
+
+#page-header #site-subtitle {
+  margin-top: 10px;
+  font-family: "JetBrains Mono", "Fira Code", "SF Mono", Consolas, "PingFang SC", monospace;
+  font-size: 1.06em;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 14px rgba(10, 20, 36, 0.48);
+}
+
+/* Footer ICP filing: clean minimal link matching footer typography */
+#footer-wrap {
+  padding: 32px 20px;
+  line-height: 1.9;
+}
+
+#footer-wrap .footer_custom_text {
+  margin-top: 4px;
+}
+
+#footer-wrap .footer_custom_text a {
+  color: inherit;
+  opacity: 0.85;
+  font-size: 0.92em;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+#footer-wrap .footer_custom_text a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* Article typography: override Liquid's serif body font with crisp sans-serif
+   so Chinese characters stay razor-sharp on Windows inside backdrop-filter glass */
+#post #article-container {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-weight: 400;
+}
+
+#post #article-container blockquote {
+  font-weight: 400;
+}
+
+/* Music dock: fluid Dynamic-Island morph + vinyl-style rotation */
+#music-dock {
+  --dock-expanded-width: min(440px, calc(100vw - 32px));
+  width: var(--dock-expanded-width);
+  min-height: 50px;
+  max-height: 185px;
+  border-radius: 20px;
+  overflow: hidden;
+  transition:
+    width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    max-height 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s ease;
+  will-change: width, max-height, border-radius;
+}
+
+#music-dock.is-playlist-open {
+  overflow: visible;
+}
+
+#music-dock.is-collapsed {
+  width: 50px;
+  max-height: 50px;
+  border-radius: 25px;
+}
+
+#music-dock .music-dock-launcher {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  opacity: 0;
+  transform: scale(0.55);
+  pointer-events: none;
+  transition:
+    opacity 0.22s ease,
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#music-dock.is-collapsed .music-dock-launcher {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+  transition:
+    opacity 0.24s ease 0.1s,
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
+}
+
+#music-dock .music-dock-body {
+  display: block !important;
+  width: var(--dock-expanded-width);
+  box-sizing: border-box;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+  transform-origin: left bottom;
+  pointer-events: auto;
+  transition:
+    opacity 0.26s ease 0.09s,
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.04s,
+    filter 0.26s ease 0.06s;
+}
+
+#music-dock.is-collapsed .music-dock-body {
+  display: block !important;
+  opacity: 0;
+  transform: translateY(6px) scale(0.92);
+  filter: blur(4px);
+  pointer-events: none;
+  transition:
+    opacity 0.15s ease,
+    transform 0.22s ease,
+    filter 0.15s ease;
+}
+
+@media (max-width: 560px) {
+  #music-dock {
+    --dock-expanded-width: calc(100vw - max(10px, env(safe-area-inset-left)) - 62px - env(safe-area-inset-right, 0px));
+  }
+}
+
+@keyframes music-dock-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#music-dock .music-dock-launcher svg {
+  animation: music-dock-spin 8s linear infinite;
+  animation-play-state: paused;
+  transform-origin: center;
+}
+
+#music-dock .music-dock-launcher.has-cover svg {
+  display: none;
+}
+
+#music-dock .music-dock-launcher-cover {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.45);
+  animation: music-dock-spin 10s linear infinite;
+  animation-play-state: paused;
+}
+
+#music-dock .music-dock-launcher-cover[hidden] {
+  display: none;
+}
+
+#music-dock .music-dock-cover {
+  border-radius: 50%;
+  overflow: hidden;
+  animation: music-dock-spin 12s linear infinite;
+  animation-play-state: paused;
+}
+
+#music-dock.is-audio-playing .music-dock-launcher svg,
+#music-dock.is-audio-playing .music-dock-launcher-cover,
+#music-dock.is-audio-playing .music-dock-cover {
+  animation-play-state: running;
+}
+
+/* Mobile hero balance */
+@media screen and (max-width: 768px) {
+  #page-header.full_page {
+    height: 54vh;
+  }
+}
